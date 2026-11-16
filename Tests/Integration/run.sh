@@ -59,6 +59,11 @@ languages:
     enabled: true
     base: /de/
     locale: de_DE.UTF-8
+  - languageId: 2
+    title: Français
+    enabled: true
+    base: /fr/
+    locale: fr_FR.UTF-8
 settings:
   sepaDonate:
     iban: DE89370400440532013000

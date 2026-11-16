@@ -107,6 +107,8 @@ Override `Notification/DonationNotification.txt` or `Donor/TransferInformation.t
 
 Each channel is handled separately. Mail errors are logged without contact details and the transfer details are still returned. Stored announcements track `pending`, `sending`, `sent`, `failed`, `limited` or `disabled` independently for each channel. A failed channel can be retried individually. Automatic repeats of the form operation do not resend mail. If a process stops while sending, the `sending` state is retained because transport acceptance may be unknown. Mail transport acceptance does not guarantee inbox delivery. Without storage, there are no delivery records or manual retries. Replay and recipient limits use TYPO3's hash cache and locking. Multi-node installations need a shared cache and locking strategy for those limits to apply across nodes.
 
+When storage is disabled, enable operator mail to forward receipt requests to the operator. If mail fails and storage is disabled, the operator has no record to retry.
+
 Public submissions initiate at most one donor mail attempt per recipient address per hour for the TYPO3 installation. Authorized manual retries of failed mails do not use this quota.
 
 ## 6. Templates and Styling
@@ -180,13 +182,13 @@ The generated payment reference is stored in the GiroCode as unstructured remitt
 
 The default form offers one email field. In `receipt` mode it is shown only for a receipt. In `optional` and `required` mode it is always shown. A receipt request requires all five address fields and an email. Turning off receipts hides the choice and ignores submitted address data. The optional privacy notice is a link, without a mandatory checkbox.
 
-If you override the form, start from the current default to include `receiptEnabled`, `emailMode`, `privacyLink`, the shared input named `email` inside `data-sepa-email-field`, the error region and localized message elements. Keep the existing hooks. The endpoint still accepts `address[email]` for a requested receipt, so older overrides remain compatible with the default mode. Keep address inputs inside `data-sepa-receipt-address`. Each instance receives a fresh token through the non-cacheable plugin.
+If you override the form, start from the current default to include `receiptEnabled`, `emailMode`, `privacyLink`, the shared input named `email` inside `data-sepa-email-field`, the `formUnavailable` flag and the accessible error region. The controller provides localized JavaScript messages for both the default template and existing overrides. Keep the existing hooks. The endpoint still accepts `address[email]` for a requested receipt, so older overrides remain compatible with the default mode. Keep address inputs inside `data-sepa-receipt-address`. Each instance receives a fresh token through the non-cacheable plugin.
 
 ## Store donation announcements
 
 Before enabling storage, apply the extension schema through **Admin Tools → Maintenance → Analyze Database Structure**. Create a system folder (UID greater than zero) inside the current site, set its UID as `sepaDonate.storage.pid` and enable `sepaDonate.storage.enabled`. A missing folder or one belonging to another site prevents creation. The extension stores validated contact data, transfer details and status fields. Amounts are stored as integer cents and the endpoint returns `amount` as a decimal string. IP addresses are used for throttling and are never included in the announcement record.
 
-An identical retry within 30 minutes reuses the transfer details and payment reference. Changing contact data or amount requires a new form token. Reload the page to start another announcement. The regular per-site/IP interval still applies to new announcements. When storage is disabled, the flow uses the TYPO3 hash cache to replay transfer details temporarily, and no announcement row is written.
+With the same site settings, an identical retry within 30 minutes reuses the transfer details and payment reference. Changing contact data or amount requires a new form token. Reload the page to start another announcement. The regular per-site/IP interval still applies to new announcements. When storage is disabled, the flow uses the TYPO3 hash cache to replay transfer details temporarily, and no announcement row is written.
 
 ## Manage announcements in TYPO3
 
@@ -238,6 +240,20 @@ sepaDonate:
     pid: 73
     retentionDays: 0
 ```
+
+## Languages and translation overrides
+
+The English source labels are in `Resources/Private/Language/locallang.xlf`. The complete German translation is in `de.locallang.xlf` in the same directory. TYPO3 uses the active site language for the form and JavaScript, and the authenticated user's language for backend views and CSV. Missing translations fall back to English. Donor and operator emails use the locales described in the mail section. The command uses English at the CLI and TYPO3's active backend user language when available.
+
+Override labels from your site package using TYPO3's XLIFF override configuration. For example, add this to the site package's `ext_localconf.php` and provide corresponding XLIFF files for the languages you override:
+
+```php
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['locallangXMLOverride']
+    ['EXT:sepa_donate/Resources/Private/Language/locallang.xlf'][]
+    = 'EXT:site_package/Resources/Private/Language/SepaDonate/locallang.xlf';
+```
+
+Keep the same translation IDs and placeholders. Clear TYPO3 caches after changing translations. Template overrides can use the same keys through Fluid's `f:translate` view helper. The public endpoint returns language independent codes in `error`; JavaScript displays the corresponding translated message supplied by TYPO3.
 
 ## Development checks
 

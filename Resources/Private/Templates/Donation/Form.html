@@ -2,6 +2,9 @@
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
+<f:if condition="{formUnavailable}">
+<f:then><p role="status">{f:translate(key: 'form.message.invalid_configuration')}</p></f:then>
+<f:else>
 <div class="donation-form" data-sepa-donation-form data-sepa-endpoint="{endpointPath}">
     <input type="hidden" name="formToken" value="{formToken}" />
 
@@ -64,25 +67,6 @@
     <div class="donation-submit"><button type="button" class="donation-submit__btn" disabled data-sepa-submit>{f:translate(key: 'form.submit')}</button></div>
 
     <p role="alert" data-sepa-error></p>
-    <div hidden>
-        <span data-sepa-message="site_missing">{f:translate(key: 'form.message.site_missing')}</span>
-        <span data-sepa-message="method_invalid">{f:translate(key: 'form.message.method_invalid')}</span>
-        <span data-sepa-message="origin_invalid">{f:translate(key: 'form.message.origin_invalid')}</span>
-        <span data-sepa-message="request_invalid">{f:translate(key: 'form.message.request_invalid')}</span>
-        <span data-sepa-message="token_invalid">{f:translate(key: 'form.message.token_invalid')}</span>
-        <span data-sepa-message="rate_limited">{f:translate(key: 'form.message.rate_limited')}</span>
-        <span data-sepa-message="amount_invalid">{f:translate(key: 'form.message.amount_invalid')}</span>
-        <span data-sepa-message="invalid_configuration">{f:translate(key: 'form.message.invalid_configuration')}</span>
-        <span data-sepa-message="address_invalid">{f:translate(key: 'form.message.address_invalid')}</span>
-        <span data-sepa-message="email_invalid">{f:translate(key: 'form.message.email_invalid')}</span>
-        <span data-sepa-message="email_required">{f:translate(key: 'form.message.email_required')}</span>
-        <span data-sepa-message="processing_failed">{f:translate(key: 'form.message.processing_failed')}</span>
-        <span data-sepa-message="operation_conflict">{f:translate(key: 'form.message.operation_conflict')}</span>
-        <span data-sepa-message="generic">{f:translate(key: 'form.message.generic')}</span>
-        <span data-sepa-message="copy_failed">{f:translate(key: 'form.message.copy_failed')}</span>
-        <span data-sepa-message="prepared">{f:translate(key: 'form.message.prepared')}</span>
-    </div>
-
     <div class="donation-result" aria-live="polite" aria-hidden="true" data-sepa-result>
         <div class="donation-result__qr"><img class="donation-result__qr-img" src="" alt="{f:translate(key: 'form.result.qr')}" width="200" height="200" data-sepa-qr-code /></div>
         <div class="donation-result__info">
@@ -97,6 +81,9 @@
         </div>
     </div>
 </div>
+
+</f:else>
+</f:if>
 
 <f:asset.css identifier="sepa_donation_css" href="EXT:sepa_donate/Resources/Public/Css/sepa_donate.css" />
 <f:asset.script identifier="sepa_donation_js" src="EXT:sepa_donate/Resources/Public/JavaScript/sepa_donate.js" defer="true" />

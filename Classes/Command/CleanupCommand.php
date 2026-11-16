@@ -10,6 +10,8 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use TYPO3\CMS\Core\Localization\LanguageService;
+use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Site\SiteFinder;
 
 final class CleanupCommand extends Command
@@ -18,24 +20,27 @@ final class CleanupCommand extends Command
         private readonly SiteFinder $sites,
         private readonly SepaConfigurationProvider $configuration,
         private readonly AnnouncementCleanup $cleanup,
+        private readonly LanguageServiceFactory $languages,
     ) {
         parent::__construct();
     }
 
     protected function configure(): void
     {
-        $this->setDescription('Remove expired unconfirmed donation announcements')
-            ->addOption('site', null, InputOption::VALUE_REQUIRED, 'Limit cleanup to this site identifier')
-            ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Count matches without deleting them');
+        $language = $this->language();
+        $this->setDescription($this->label($language, 'description'))
+            ->addOption('site', null, InputOption::VALUE_REQUIRED, $this->label($language, 'option.site'))
+            ->addOption('dry-run', null, InputOption::VALUE_NONE, $this->label($language, 'option.dryRun'));
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        $language = $this->language();
         $sites = $this->sites->getAllSites();
         $filter = $input->getOption('site');
         if (is_string($filter)) {
             if (!isset($sites[$filter])) {
-                $output->writeln('<error>Unknown TYPO3 site.</error>');
+                $output->writeln($this->label($language, 'siteUnknown'), OutputInterface::OUTPUT_RAW);
                 return self::INVALID;
             }
             $sites = [$filter => $sites[$filter]];
@@ -49,17 +54,27 @@ final class CleanupCommand extends Command
                 $settings = $this->configuration->forSite($site);
                 $count = $this->cleanup->run($site, $settings['storagePid'], $settings['retentionDays'], $dryRun);
                 $output->writeln(sprintf(
-                    $dryRun ? '%s: %d eligible announcement(s).' : '%s: %d announcement(s) removed.',
+                    $this->label($language, $dryRun ? 'preview' : 'removed'),
                     $identifier,
                     $count,
                 ), OutputInterface::OUTPUT_RAW);
             } catch (\Exception) {
                 $failed = true;
-                $output->writeln(sprintf('%s: cleanup failed. Check the site settings and database.', $identifier),
+                $output->writeln(sprintf($this->label($language, 'failed'), $identifier),
                     OutputInterface::OUTPUT_RAW);
             }
         }
 
         return $failed ? self::FAILURE : self::SUCCESS;
+    }
+
+    private function language(): LanguageService
+    {
+        return $this->languages->createFromUserPreferences($GLOBALS['BE_USER'] ?? null);
+    }
+
+    private function label(LanguageService $language, string $key): string
+    {
+        return $language->sL('LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:cleanup.' . $key);
     }
 }

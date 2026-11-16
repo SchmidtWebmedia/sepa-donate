@@ -1,104 +1,121 @@
 categories:
   sepaDonate:
-    label: 'SEPA Donation'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.category'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.category.description'
 
 settings:
   sepaDonate.iban:
-    label: 'IBAN'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.iban'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.iban.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.bic:
-    label: 'BIC'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.bic'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.bic.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.recipient:
-    label: 'Recipient'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.recipient'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.recipient.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.buttonBarAmounts:
-    label: 'Button Bar Amounts'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.buttonBarAmounts'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.buttonBarAmounts.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.mail.to:
-    label: 'Mail: To'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.to'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.to.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.form.emailMode:
-    label: 'Email field mode'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.emailMode'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.emailMode.description'
     category: sepaDonate
     type: string
     default: receipt
     enum:
-      receipt: 'Only for a receipt'
-      optional: 'Always visible, optional'
-      required: 'Always required'
+      receipt: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.emailMode.receipt'
+      optional: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.emailMode.optional'
+      required: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.emailMode.required'
 
   sepaDonate.form.receiptEnabled:
-    label: 'Offer donation receipts'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.receiptEnabled'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.receiptEnabled.description'
     category: sepaDonate
     type: bool
     default: true
 
   sepaDonate.form.privacyLink:
-    label: 'Privacy notice link'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.privacyLink'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.form.privacyLink.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.mail.operatorEnabled:
-    label: 'Enable operator notifications'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.operatorEnabled'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.operatorEnabled.description'
     category: sepaDonate
     type: bool
     default: true
 
   sepaDonate.mail.donorEnabled:
-    label: 'Enable donor emails'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.donorEnabled'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.donorEnabled.description'
     category: sepaDonate
     type: bool
     default: false
 
   sepaDonate.mail.fromAddress:
-    label: 'Sender email address'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.fromAddress'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.fromAddress.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.mail.fromName:
-    label: 'Sender name'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.fromName'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.fromName.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.mail.replyTo:
-    label: 'Reply-To email address'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.replyTo'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.mail.replyTo.description'
     category: sepaDonate
     type: string
     default: ''
 
   sepaDonate.storage.enabled:
-    label: 'Store donation announcements'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.storage.enabled'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.storage.enabled.description'
     category: sepaDonate
     type: bool
     default: false
 
   sepaDonate.storage.pid:
-    label: 'Storage page ID'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.storage.pid'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.storage.pid.description'
     category: sepaDonate
     type: int
     default: 0
 
   sepaDonate.storage.retentionDays:
-    label: 'Retention of unconfirmed announcements (days)'
+    label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.storage.retentionDays'
+    description: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.storage.retentionDays.description'
     category: sepaDonate
     type: int
     default: 0

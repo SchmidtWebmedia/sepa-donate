@@ -1,6 +1,10 @@
 (function () {
     'use strict';
 
+    const pageMessages = new Map(Object.entries(JSON.parse(
+        document.getElementById('sepa-donate-messages')?.textContent || '{}'
+    )));
+
     document.querySelectorAll('[data-sepa-donation-form]').forEach(function (donationForm) {
         const amountBtns = donationForm.querySelectorAll('[data-sepa-amount]');
         const amountInput = donationForm.querySelector('[data-sepa-custom-amount]');
@@ -15,23 +19,26 @@
         const formToken = donationForm.querySelector('[name="formToken"]');
         const endpoint = donationForm.dataset.sepaEndpoint;
 
-        if (!amountInput || !submitBtn || !result || !qrImg || !purposeEl || !amountEl || !confirmationEl || !formToken || !endpoint) {
-            console.error('SEPA Donate: required template hooks are missing.');
-            return;
-        }
-
         const emailBlock = donationForm.querySelector('[data-sepa-email-field]');
         const email = emailBlock?.querySelector('input');
         const errorRegion = donationForm.querySelector('[data-sepa-error]') || document.createElement('p');
         if (!errorRegion.isConnected) {
             errorRegion.setAttribute('role', 'alert');
-            submitBtn.after(errorRegion);
+            donationForm.append(errorRegion);
         }
-        const messages = new Map(Array.from(donationForm.querySelectorAll('[data-sepa-message]'),
-            (element) => [element.dataset.sepaMessage, element.textContent]));
+        const messages = new Map(pageMessages);
+        donationForm.querySelectorAll('[data-sepa-message]').forEach((element) => {
+            messages.set(element.dataset.sepaMessage, element.textContent);
+        });
         const showError = (code) => {
-            errorRegion.textContent = messages.get(code) || messages.get('generic') || code;
+            errorRegion.textContent = messages.get(code) || messages.get('generic') || '';
         };
+
+        if (!amountInput || !submitBtn || !result || !qrImg || !purposeEl || !amountEl || !confirmationEl || !formToken || !endpoint) {
+            showError('template_invalid');
+            return;
+        }
+
         let currentAmount = '';
         let working = false;
         let completed = false;
@@ -58,7 +65,7 @@
                     await navigator.clipboard.writeText(text);
                     el.classList.add('is-copied');
                     setTimeout(function () { el.classList.remove('is-copied'); }, 1200);
-                } catch (err) {
+                } catch {
                     showError('copy_failed');
                 }
             };
@@ -83,7 +90,7 @@
 
         amountInput.addEventListener('input', function () {
             amountBtns.forEach(function (button) { button.classList.remove('is-active'); });
-            setAmount(amountInput.value);
+            setAmount(amountInput.value.startsWith('.') ? '0' + amountInput.value : amountInput.value);
         });
 
         const addressInputs = Array.from(addressBlock?.querySelectorAll('input[name^="address["]') || []);
@@ -112,10 +119,24 @@
             formData.append('formToken', formToken.value);
             formData.append('company', donationForm.querySelector('[name="company"]')?.value || '');
 
-            if (amountInput.value && !amountInput.reportValidity()) return;
+            if (amountInput.value && (!amountInput.checkValidity() || !/^\d{1,9}(?:\.\d{1,2})?$/.test(currentAmount))) {
+                showError('amount_invalid');
+                amountInput.focus();
+                return;
+            }
             if (donationReceiptCheck?.checked) formData.append('withReceipt', '1');
             for (const input of [...addressInputs, email].filter((field) => field && !field.disabled)) {
-                if (!input.reportValidity()) return;
+                input.removeAttribute('aria-invalid');
+                if (!input.checkValidity() || (input.required && input.value.trim() === '')) {
+                    const isEmail = input === email || input.name === 'address[email]';
+                    const code = isEmail
+                        ? (input.value.trim() ? 'email_invalid' : 'email_required')
+                        : 'address_invalid';
+                    showError(code);
+                    input.setAttribute('aria-invalid', 'true');
+                    input.focus();
+                    return;
+                }
                 formData.append(input.name, input.value);
             }
 

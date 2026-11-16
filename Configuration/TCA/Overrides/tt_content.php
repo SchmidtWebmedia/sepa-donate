@@ -9,6 +9,6 @@ defined('TYPO3') or die();
 ExtensionUtility::registerPlugin(
     'SepaDonate',
     'DonationForm',
-    'SEPA Donate — Spendenformular',
+    'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:plugin.form',
     'EXT:sepa_donate/Resources/Public/Icons/Extension.svg'
 );

@@ -16,7 +16,9 @@ class Element {
 
     setAttribute(key, value) { this.attributes[key] = value; }
     addEventListener(key, listener) { this.listeners[key] = listener; }
-    reportValidity() { return !this.required || Boolean(this.value); }
+    removeAttribute(key) { delete this.attributes[key]; }
+    focus() {}
+    checkValidity() { return !this.required || Boolean(this.value); }
     scrollIntoView() {}
 }
 
@@ -52,10 +54,7 @@ function createForm(token, mode = 'receipt', legacy = false) {
         querySelectorAll: (selector) => ({
             '[data-sepa-amount]': [preset],
             '[data-sepa-copy]': [],
-            '[data-sepa-message]': [
-                new Element({ dataset: { sepaMessage: 'prepared' }, textContent: 'Überweisungsdaten bereit' }),
-                new Element({ dataset: { sepaMessage: 'email_invalid' }, textContent: 'Ungültige E-Mail-Adresse' }),
-            ],
+            '[data-sepa-message]': [],
         })[selector],
         amount, preset, receipt, email, emailBlock, street, submit, error, confirmation, result,
     });
@@ -69,6 +68,10 @@ async function main() {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../Resources/Public/JavaScript/sepa_donate.js'), 'utf8'), {
         document: {
             querySelectorAll: () => [first, second, legacy],
+            getElementById: () => ({ textContent: JSON.stringify({
+                prepared: 'Überweisungsdaten bereit',
+                email_invalid: 'Ungültige E-Mail-Adresse',
+            }) }),
             documentElement: { lang: 'de' },
         },
         console,

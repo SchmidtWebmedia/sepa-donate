@@ -16,11 +16,11 @@ final class SepaConfigurationProvider
 
         $emailMode = $settings->get('sepaDonate.form.emailMode', 'receipt');
         $storageEnabled = self::boolean($site, 'storage.enabled', false);
-        $storagePid = filter_var($settings->get('sepaDonate.storage.pid', 0), FILTER_VALIDATE_INT);
-        $retentionDays = filter_var($settings->get('sepaDonate.storage.retentionDays', 0), FILTER_VALIDATE_INT);
+        $storagePid = self::nonNegativeInteger($settings->get('sepaDonate.storage.pid', 0));
+        $retentionDays = self::nonNegativeInteger($settings->get('sepaDonate.storage.retentionDays', 0));
         if (!in_array($emailMode, ['receipt', 'optional', 'required'], true)
-            || $storagePid === false || $storagePid < 0 || ($storageEnabled && $storagePid === 0)
-            || $retentionDays === false || $retentionDays < 0 || ($retentionDays > 0 && $storagePid === 0)
+            || $storagePid === null || $retentionDays === null
+            || (($storageEnabled || $retentionDays > 0) && $storagePid === 0)
         ) {
             throw new \DomainException('Invalid SEPA Donate site settings.');
         }
@@ -47,6 +47,16 @@ final class SepaConfigurationProvider
         ];
     }
 
+    private static function nonNegativeInteger(mixed $value): ?int
+    {
+        if (!is_int($value) && (!is_string($value) || !preg_match('/^(?:0|[1-9][0-9]*)$/D', $value))) {
+            return null;
+        }
+
+        $parsed = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+        return $parsed === false ? null : $parsed;
+    }
+
     private static function boolean(Site $site, string $key, bool $default): bool
     {
         $value = $site->getSettings()->get('sepaDonate.' . $key, $default);
@@ -68,7 +78,7 @@ final class SepaConfigurationProvider
             $amount = filter_var(
                 trim($configuredAmount),
                 FILTER_VALIDATE_INT,
-                ['options' => ['min_range' => 1]]
+                ['options' => ['min_range' => 1, 'max_range' => 999999999]]
             );
 
             if ($amount !== false) {

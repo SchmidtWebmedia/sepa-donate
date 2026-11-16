@@ -1,24 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.0" xmlns="urn:oasis:names:tc:xliff:document:1.1">
-	<file source-language="en" datatype="plaintext" original="messages" date="2026-06-25T00:00:00Z" product-name="sepa-donate">
+	<file source-language="en" datatype="plaintext" original="messages" product-name="sepa-donate">
 		<header/>
 		<body>
-			<trans-unit id="extsettings.iban">
-				<source>IBAN</source>
-			</trans-unit>
-
-			<trans-unit id="extsettings.recipient">
-				<source>Recipient</source>
-			</trans-unit>
-
-			<trans-unit id="extsettings.recipient_mail">
-				<source>Recipient E-Mail</source>
-			</trans-unit>
-
-			<trans-unit id="extsettings.button_bar_amounts">
-				<source>Amounts for Button Bar (comma-separated)</source>
-			</trans-unit>
-
 			<trans-unit id="form.email.label">
 				<source>Email address</source>
 			</trans-unit>
@@ -306,6 +290,159 @@
 			</trans-unit>
 			<trans-unit id="backend.field.city">
 				<source>City</source>
+			</trans-unit>
+			<trans-unit id="plugin.form">
+				<source>SEPA Donate — Donation form</source>
+			</trans-unit>
+			<trans-unit id="settings.set">
+				<source>SEPA Donate</source>
+			</trans-unit>
+			<trans-unit id="settings.category">
+				<source>SEPA donations</source>
+			</trans-unit>
+			<trans-unit id="settings.category.description">
+				<source>Configure the donation form, transfer details, emails and storage for this site.</source>
+			</trans-unit>
+			<trans-unit id="settings.iban">
+				<source>IBAN</source>
+			</trans-unit>
+			<trans-unit id="settings.iban.description">
+				<source>IBAN of the account that receives transfers.</source>
+			</trans-unit>
+			<trans-unit id="settings.bic">
+				<source>BIC</source>
+			</trans-unit>
+			<trans-unit id="settings.bic.description">
+				<source>Optional bank identifier for the transfer account.</source>
+			</trans-unit>
+			<trans-unit id="settings.recipient">
+				<source>Payment recipient</source>
+			</trans-unit>
+			<trans-unit id="settings.recipient.description">
+				<source>Account holder name displayed in the form and encoded in the GiroCode.</source>
+			</trans-unit>
+			<trans-unit id="settings.buttonBarAmounts">
+				<source>Preset amounts</source>
+			</trans-unit>
+			<trans-unit id="settings.buttonBarAmounts.description">
+				<source>Separate whole euro amounts with commas, for example 10,25,50,100.</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.to">
+				<source>Operator email address</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.to.description">
+				<source>Recipient of operator notifications. Leave empty to skip notifications.</source>
+			</trans-unit>
+			<trans-unit id="settings.form.emailMode">
+				<source>Email field mode</source>
+			</trans-unit>
+			<trans-unit id="settings.form.emailMode.description">
+				<source>Use receipt to show email only for receipt requests, optional to always show it, or required to always require it.</source>
+			</trans-unit>
+			<trans-unit id="settings.form.emailMode.receipt">
+				<source>Only for a receipt</source>
+			</trans-unit>
+			<trans-unit id="settings.form.emailMode.optional">
+				<source>Always visible, optional</source>
+			</trans-unit>
+			<trans-unit id="settings.form.emailMode.required">
+				<source>Always required</source>
+			</trans-unit>
+			<trans-unit id="settings.form.receiptEnabled">
+				<source>Offer donation receipts</source>
+			</trans-unit>
+			<trans-unit id="settings.form.receiptEnabled.description">
+				<source>Show a receipt request and collect a postal address when requested.</source>
+			</trans-unit>
+			<trans-unit id="settings.form.privacyLink">
+				<source>Privacy notice link</source>
+			</trans-unit>
+			<trans-unit id="settings.form.privacyLink.description">
+				<source>Enter a TYPO3 page link, a page UID or an HTTP(S) URL. Leave empty to hide the link.</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.operatorEnabled">
+				<source>Enable operator notifications</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.operatorEnabled.description">
+				<source>Send an announcement to the configured operator email address.</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.donorEnabled">
+				<source>Enable donor emails</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.donorEnabled.description">
+				<source>Send transfer information when a donor provides an email address.</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.fromAddress">
+				<source>Sender email address</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.fromAddress.description">
+				<source>Leave empty to use TYPO3’s default sender address.</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.fromName">
+				<source>Sender name</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.fromName.description">
+				<source>Leave empty to use TYPO3’s default sender name.</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.replyTo">
+				<source>Reply-To address</source>
+			</trans-unit>
+			<trans-unit id="settings.mail.replyTo.description">
+				<source>Optional address for mail replies. An empty value uses the TYPO3 default.</source>
+			</trans-unit>
+			<trans-unit id="settings.storage.enabled">
+				<source>Store donation announcements</source>
+			</trans-unit>
+			<trans-unit id="settings.storage.enabled.description">
+				<source>Save new announcements to the configured system folder. Existing records remain available when disabled.</source>
+			</trans-unit>
+			<trans-unit id="settings.storage.pid">
+				<source>Storage folder UID</source>
+			</trans-unit>
+			<trans-unit id="settings.storage.pid.description">
+				<source>UID of a system folder within this site. Required for storage or cleanup.</source>
+			</trans-unit>
+			<trans-unit id="settings.storage.retentionDays">
+				<source>Retention in days</source>
+			</trans-unit>
+			<trans-unit id="settings.storage.retentionDays.description">
+				<source>Age after which unconfirmed announcements can be removed by the cleanup command. Zero disables cleanup.</source>
+			</trans-unit>
+			<trans-unit id="cleanup.description">
+				<source>Remove expired unconfirmed donation announcements</source>
+			</trans-unit>
+			<trans-unit id="cleanup.option.site">
+				<source>Limit cleanup to this site identifier</source>
+			</trans-unit>
+			<trans-unit id="cleanup.option.dryRun">
+				<source>Count matches without deleting them</source>
+			</trans-unit>
+			<trans-unit id="cleanup.siteUnknown">
+				<source>Unknown TYPO3 site.</source>
+			</trans-unit>
+			<trans-unit id="cleanup.preview">
+				<source>%1$s: %2$d eligible announcement(s).</source>
+			</trans-unit>
+			<trans-unit id="cleanup.removed">
+				<source>%1$s: %2$d announcement(s) removed.</source>
+			</trans-unit>
+			<trans-unit id="cleanup.failed">
+				<source>%s: Cleanup failed. Check the site settings and database.</source>
+			</trans-unit>
+			<trans-unit id="form.message.template_invalid">
+				<source>The donation form could not be loaded. Please reload the page.</source>
+			</trans-unit>
+			<trans-unit id="extsettings.iban">
+				<source>IBAN</source>
+			</trans-unit>
+			<trans-unit id="extsettings.recipient">
+				<source>Recipient</source>
+			</trans-unit>
+			<trans-unit id="extsettings.recipient_mail">
+				<source>Recipient E-Mail</source>
+			</trans-unit>
+			<trans-unit id="extsettings.button_bar_amounts">
+				<source>Amounts for Button Bar (comma-separated)</source>
 			</trans-unit>
 		</body>
 	</file>
