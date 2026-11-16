@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Schmidtwebmedia\SepaDonate\Controller;
 
 use Psr\Http\Message\ResponseInterface;
+use Schmidtwebmedia\SepaDonate\Service\DonationForm;
 use Schmidtwebmedia\SepaDonate\Service\FormTokenService;
 use Schmidtwebmedia\SepaDonate\Service\SepaConfigurationProvider;
 use TYPO3\CMS\Core\Site\Entity\Site;
@@ -31,6 +32,9 @@ class DonationController extends ActionController
             ];
 
         $this->view->assignMultiple([
+            'emailMode' => $configuration['emailMode'] ?? 'receipt',
+            'receiptEnabled' => $configuration['receiptEnabled'] ?? true,
+            'privacyLink' => DonationForm::privacyLink($configuration['privacyLink'] ?? ''),
             'amounts' => $configuration['buttonBarAmounts'],
             'donationSettings' => [
                 'iban' => $configuration['iban'],

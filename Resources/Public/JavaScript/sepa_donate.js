@@ -20,15 +20,29 @@
             return;
         }
 
-        let currentAmount = 0;
+        const emailBlock = donationForm.querySelector('[data-sepa-email-field]');
+        const email = emailBlock?.querySelector('input');
+        const errorRegion = donationForm.querySelector('[data-sepa-error]') || document.createElement('p');
+        if (!errorRegion.isConnected) {
+            errorRegion.setAttribute('role', 'alert');
+            submitBtn.after(errorRegion);
+        }
+        const messages = new Map(Array.from(donationForm.querySelectorAll('[data-sepa-message]'),
+            (element) => [element.dataset.sepaMessage, element.textContent]));
+        const showError = (code) => {
+            errorRegion.textContent = messages.get(code) || messages.get('generic') || code;
+        };
+        let currentAmount = '';
+        let working = false;
+        let completed = false;
 
         function setAmount(amount) {
             currentAmount = amount;
-            submitBtn.disabled = currentAmount <= 0;
+            submitBtn.disabled = working || completed || !(Number(currentAmount) > 0);
         }
 
         function formatAmount(amount) {
-            return amount.toLocaleString('de-DE', {
+            return Number(amount).toLocaleString(document.documentElement.lang || undefined, {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
             }) + '\u00a0€';
@@ -45,7 +59,7 @@
                     el.classList.add('is-copied');
                     setTimeout(function () { el.classList.remove('is-copied'); }, 1200);
                 } catch (err) {
-                    console.error('Kopieren fehlgeschlagen:', err);
+                    showError('copy_failed');
                 }
             };
 
@@ -63,66 +77,78 @@
                 amountBtns.forEach(function (button) { button.classList.remove('is-active'); });
                 btn.classList.add('is-active');
                 amountInput.value = '';
-                setAmount(parseFloat(btn.dataset.sepaAmount));
+                setAmount(btn.dataset.sepaAmount);
             });
         });
 
         amountInput.addEventListener('input', function () {
             amountBtns.forEach(function (button) { button.classList.remove('is-active'); });
-            setAmount(parseFloat(amountInput.value) || 0);
+            setAmount(amountInput.value);
         });
 
-        if (donationReceiptCheck && addressBlock) {
-            donationReceiptCheck.addEventListener('change', function () {
-                addressBlock.classList.toggle('is-visible', donationReceiptCheck.checked);
-                addressBlock.setAttribute('aria-hidden', String(!donationReceiptCheck.checked));
+        const addressInputs = Array.from(addressBlock?.querySelectorAll('input[name^="address["]') || []);
+        function updateContactFields() {
+            const receipt = Boolean(donationReceiptCheck?.checked);
+            addressBlock?.classList.toggle('is-visible', receipt);
+            addressBlock?.setAttribute('aria-hidden', String(!receipt));
+            addressInputs.forEach((input) => {
+                input.disabled = !receipt;
+                input.required = receipt;
             });
+            if (email) {
+                emailBlock.hidden = emailBlock.dataset.sepaEmailField === 'receipt' && !receipt;
+                email.disabled = emailBlock.hidden;
+                email.required = receipt || emailBlock.dataset.sepaEmailField === 'required';
+            }
         }
+        donationReceiptCheck?.addEventListener('change', updateContactFields);
+        updateContactFields();
 
         submitBtn.addEventListener('click', function () {
-            submitBtn.disabled = true;
-            submitBtn.classList.add('is-loading');
-
+            if (working || completed) return;
+            errorRegion.textContent = '';
             const formData = new FormData();
-            formData.append('amount', String(currentAmount));
+            formData.append('amount', currentAmount);
             formData.append('formToken', formToken.value);
             formData.append('company', donationForm.querySelector('[name="company"]')?.value || '');
 
-            if (donationReceiptCheck?.checked) {
-                formData.append('withReceipt', '1');
-                donationForm.querySelectorAll('[name^="address["]').forEach(function (input) {
-                    formData.append(input.name, input.value);
-                });
+            if (amountInput.value && !amountInput.reportValidity()) return;
+            if (donationReceiptCheck?.checked) formData.append('withReceipt', '1');
+            for (const input of [...addressInputs, email].filter((field) => field && !field.disabled)) {
+                if (!input.reportValidity()) return;
+                formData.append(input.name, input.value);
             }
+
+            working = true;
+            setAmount(currentAmount);
+            submitBtn.classList.add('is-loading');
 
             fetch(endpoint, {
                 method: 'POST',
                 body: formData,
             })
-                .then(function (response) {
+                .then(async function (response) {
+                    const data = await response.json();
                     if (!response.ok) {
-                        throw new Error('Netzwerkfehler');
+                        showError(data.error);
+                        return;
                     }
-                    return response.json();
-                })
-                .then(function (data) {
+                    completed = true;
                     qrImg.src = 'data:image/svg+xml;base64,' + data.qrCode;
                     purposeEl.textContent = data.purpose;
                     amountEl.textContent = formatAmount(data.amount);
-                    confirmationEl.textContent = donationReceiptCheck?.checked
-                        ? 'Ihre Überweisung wurde vorbereitet und die Daten für eine mögliche Spendenquittung wurden an den Verein übermittelt.'
-                        : 'Ihre Überweisung wurde vorbereitet.';
+                    confirmationEl.textContent = messages.get('prepared') || '';
 
                     result.classList.add('is-visible');
                     result.setAttribute('aria-hidden', 'false');
                     result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 })
-                .catch(function (error) {
-                    console.error(error);
-                    submitBtn.disabled = false;
-                    alert('Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.');
+                .catch(function () {
+                    showError('generic');
                 })
                 .finally(() => {
+                    working = false;
+                    setAmount(currentAmount);
                     submitBtn.classList.remove('is-loading');
                 });
         });

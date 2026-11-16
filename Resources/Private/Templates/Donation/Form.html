@@ -15,53 +15,82 @@
         </div>
 
         <div class="donation-amount__custom">
-            <label class="donation-amount__label">Individueller Betrag</label>
-            <div class="donation-amount__input-wrapper">
-                <input type="number" class="donation-amount__input" name="amount" min="1" step="1" placeholder="0" autocomplete="off" data-sepa-custom-amount />
+            <label class="donation-amount__label">{f:translate(key: 'form.amount.label')}
+            <span class="donation-amount__input-wrapper">
+                <input type="number" class="donation-amount__input" name="amount" min="0.01" max="999999999.99" step="0.01" placeholder="0" autocomplete="off" data-sepa-custom-amount />
                 <span class="donation-amount__currency" aria-hidden="true">€</span>
-            </div>
+            </span></label>
         </div>
     </div>
 
+    <f:if condition="{receiptEnabled}">
     <div class="donation-receipt">
-        <div class="donation-receipt__toggle">
+        <label class="donation-receipt__toggle">
             <input type="checkbox" class="donation-receipt__checkbox" name="needReceipt" value="1" data-sepa-receipt-toggle />
-            <span class="donation-receipt__label">Ich möchte eine Spendenquittung erhalten</span>
-        </div>
+            <span class="donation-receipt__label">{f:translate(key: 'form.receipt.label')}</span>
+        </label>
 
         <div class="donation-receipt__address" aria-hidden="true" data-sepa-receipt-address>
             <div class="donation-address__group donation-address__group--name">
-                <div class="donation-address__field"><label class="donation-address__label">Vorname</label><input type="text" class="donation-address__input" name="address[firstname]" autocomplete="given-name" /></div>
-                <div class="donation-address__field"><label class="donation-address__label">Nachname</label><input type="text" class="donation-address__input" name="address[lastname]" autocomplete="family-name" /></div>
+                <div class="donation-address__field"><label class="donation-address__label">{f:translate(key: 'form.firstname.label')}<input type="text" class="donation-address__input" name="address[firstname]" autocomplete="given-name" /></label></div>
+                <div class="donation-address__field"><label class="donation-address__label">{f:translate(key: 'form.lastname.label')}<input type="text" class="donation-address__input" name="address[lastname]" autocomplete="family-name" /></label></div>
             </div>
-            <div class="donation-address__field"><label class="donation-address__label">Straße und Hausnummer</label><input type="text" class="donation-address__input" name="address[street]" autocomplete="street-address" /></div>
+            <div class="donation-address__field"><label class="donation-address__label">{f:translate(key: 'form.street.label')}<input type="text" class="donation-address__input" name="address[street]" autocomplete="street-address" /></label></div>
             <div class="donation-address__group donation-address__group--location">
-                <div class="donation-address__field donation-address__field--postalcode"><label class="donation-address__label">PLZ</label><input type="text" class="donation-address__input" name="address[postalcode]" maxlength="10" autocomplete="postal-code" /></div>
-                <div class="donation-address__field"><label class="donation-address__label">Ort</label><input type="text" class="donation-address__input" name="address[location]" autocomplete="address-level2" /></div>
-            </div>
-            <div class="donation-address__field">
-                <label class="donation-address__label">E-Mail <span class="donation-address__hint">Für die Zusendung der Quittung</span></label>
-                <input type="email" class="donation-address__input" name="address[email]" autocomplete="email" inputmode="email" />
+                <div class="donation-address__field donation-address__field--postalcode"><label class="donation-address__label">PLZ<input type="text" class="donation-address__input" name="address[postalcode]" maxlength="255" autocomplete="postal-code" /></label></div>
+                <div class="donation-address__field"><label class="donation-address__label">{f:translate(key: 'form.location.label')}<input type="text" class="donation-address__input" name="address[location]" autocomplete="address-level2" /></label></div>
             </div>
         </div>
     </div>
+    </f:if>
+
+    <f:if condition="{receiptEnabled} || {emailMode} != 'receipt'">
+        <div class="donation-address__field" data-sepa-email-field="{emailMode}">
+            <label class="donation-address__label">
+                {f:translate(key: 'form.email.label')}
+                <input type="email" class="donation-address__input" name="email" maxlength="254" autocomplete="email" inputmode="email" />
+            </label>
+        </div>
+    </f:if>
+
+    <f:if condition="{privacyLink}">
+        <p><f:link.typolink parameter="{privacyLink}">{f:translate(key: 'form.privacy')}</f:link.typolink></p>
+    </f:if>
 
     <div class="donation-honeypot" aria-hidden="true">
-        <label>Firma <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+        <label>{f:translate(key: 'form.company.label')} <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
     </div>
 
     <div class="donation-submit"><button type="button" class="donation-submit__btn" disabled data-sepa-submit>Jetzt spenden</button></div>
 
+    <p role="alert" data-sepa-error></p>
+    <div hidden>
+        <span data-sepa-message="site_missing">{f:translate(key: 'form.message.site_missing')}</span>
+        <span data-sepa-message="method_invalid">{f:translate(key: 'form.message.method_invalid')}</span>
+        <span data-sepa-message="origin_invalid">{f:translate(key: 'form.message.origin_invalid')}</span>
+        <span data-sepa-message="request_invalid">{f:translate(key: 'form.message.request_invalid')}</span>
+        <span data-sepa-message="token_invalid">{f:translate(key: 'form.message.token_invalid')}</span>
+        <span data-sepa-message="rate_limited">{f:translate(key: 'form.message.rate_limited')}</span>
+        <span data-sepa-message="amount_invalid">{f:translate(key: 'form.message.amount_invalid')}</span>
+        <span data-sepa-message="invalid_configuration">{f:translate(key: 'form.message.invalid_configuration')}</span>
+        <span data-sepa-message="address_invalid">{f:translate(key: 'form.message.address_invalid')}</span>
+        <span data-sepa-message="email_invalid">{f:translate(key: 'form.message.email_invalid')}</span>
+        <span data-sepa-message="email_required">{f:translate(key: 'form.message.email_required')}</span>
+        <span data-sepa-message="generic">{f:translate(key: 'form.message.generic')}</span>
+        <span data-sepa-message="copy_failed">{f:translate(key: 'form.message.copy_failed')}</span>
+        <span data-sepa-message="prepared">{f:translate(key: 'form.message.prepared')}</span>
+    </div>
+
     <div class="donation-result" aria-live="polite" aria-hidden="true" data-sepa-result>
-        <div class="donation-result__qr"><img class="donation-result__qr-img" src="" alt="EPC GiroCode für Ihre Überweisung" width="200" height="200" data-sepa-qr-code /></div>
+        <div class="donation-result__qr"><img class="donation-result__qr-img" src="" alt="{f:translate(key: 'form.result.qr')}" width="200" height="200" data-sepa-qr-code /></div>
         <div class="donation-result__info">
             <dl class="donation-result__data">
-                <dt class="donation-result__label">Betrag</dt><dd class="donation-result__value donation-result__value--copyable" data-sepa-copy data-sepa-result-amount></dd>
-                <dt class="donation-result__label">Empfänger</dt><dd class="donation-result__value donation-result__value--copyable" data-sepa-copy>{donationSettings.recipient}</dd>
-                <dt class="donation-result__label">IBAN</dt><dd class="donation-result__value donation-result__value--copyable donation-result__value--mono" data-sepa-copy>{donationSettings.iban}</dd>
-                <dt class="donation-result__label">Verwendungszweck</dt><dd class="donation-result__value donation-result__value--copyable donation-result__value--mono" data-sepa-copy data-sepa-result-purpose></dd>
+                <dt class="donation-result__label">{f:translate(key: 'form.result.amount')}</dt><dd class="donation-result__value donation-result__value--copyable" data-sepa-copy data-sepa-result-amount></dd>
+                <dt class="donation-result__label">{f:translate(key: 'form.result.recipient')}</dt><dd class="donation-result__value donation-result__value--copyable" data-sepa-copy>{donationSettings.recipient}</dd>
+                <dt class="donation-result__label">{f:translate(key: 'form.result.iban')}</dt><dd class="donation-result__value donation-result__value--copyable donation-result__value--mono" data-sepa-copy>{donationSettings.iban}</dd>
+                <dt class="donation-result__label">{f:translate(key: 'form.result.purpose')}</dt><dd class="donation-result__value donation-result__value--copyable donation-result__value--mono" data-sepa-copy data-sepa-result-purpose></dd>
             </dl>
-            <p class="donation-result__hint">Scannen Sie den QR-Code mit Ihrer Banking-App. Betrag und Verwendungszweck werden automatisch vorausgefüllt.</p>
+            <p class="donation-result__hint">Scannen Sie den QR-Code mit Ihrer Banking-App. {f:translate(key: 'form.result.amount')} und {f:translate(key: 'form.result.purpose')} werden automatisch vorausgefüllt.</p>
             <p class="donation-result__confirmation" data-sepa-confirmation></p>
         </div>
     </div>

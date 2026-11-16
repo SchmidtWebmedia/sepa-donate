@@ -8,6 +8,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Schmidtwebmedia\SepaDonate\Service\DonationForm;
 use Schmidtwebmedia\SepaDonate\Service\FormTokenService;
 use Schmidtwebmedia\SepaDonate\Service\MailService;
 use Schmidtwebmedia\SepaDonate\Service\PurposeService;
@@ -41,7 +42,7 @@ final class QrCodeEndpoint implements MiddlewareInterface
 
         $site = $request->getAttribute('site');
         if (!$site instanceof Site) {
-            return new JsonResponse(['error' => 'Site not resolved'], 404);
+            return new JsonResponse(['error' => 'site_missing'], 404);
         }
 
         $expectedPath = rtrim($site->getBase()->getPath(), '/') . self::ENDPOINT_PATH;
@@ -50,42 +51,42 @@ final class QrCodeEndpoint implements MiddlewareInterface
         }
 
         if ($request->getMethod() !== 'POST') {
-            return new JsonResponse(['error' => 'Method not allowed'], 405, ['Allow' => 'POST']);
+            return new JsonResponse(['error' => 'method_invalid'], 405, ['Allow' => 'POST']);
         }
 
         if (!$this->hasValidOrigin($request)) {
-            return new JsonResponse(['error' => 'Invalid origin'], 403);
+            return new JsonResponse(['error' => 'origin_invalid'], 403);
         }
 
         $params = $request->getParsedBody();
         if (!is_array($params)) {
-            return new JsonResponse(['error' => 'Invalid request'], 400);
+            return new JsonResponse(['error' => 'request_invalid'], 400);
         }
 
-        if (trim((string)($params['company'] ?? '')) !== '') {
-            return new JsonResponse(['error' => 'Invalid request'], 400);
+        if (($params['company'] ?? '') !== '') {
+            return new JsonResponse(['error' => 'request_invalid'], 400);
         }
 
-        $formToken = (string)($params['formToken'] ?? '');
-        if (!$this->formTokenService->isValid($formToken, $site)) {
-            return new JsonResponse(['error' => 'Invalid or expired form'], 403);
+        $formToken = $params['formToken'] ?? '';
+        if (!is_string($formToken) || !$this->formTokenService->isValid($formToken, $site)) {
+            return new JsonResponse(['error' => 'token_invalid'], 403);
         }
 
         if ($this->isRateLimitExceeded($request, $site)) {
             return new JsonResponse(
-                ['error' => 'Too many requests'],
+                ['error' => 'rate_limited'],
                 429,
                 ['Retry-After' => (string)self::RATE_LIMIT_SECONDS]
             );
         }
 
         if (!isset($params['amount']) || !is_numeric($params['amount'])) {
-            return new JsonResponse(['error' => 'Valid amount is required'], 400);
+            return new JsonResponse(['error' => 'amount_invalid'], 400);
         }
 
         $amount = (float)$params['amount'];
         if (!is_finite($amount) || $amount <= 0 || $amount > self::MAX_AMOUNT) {
-            return new JsonResponse(['error' => 'Valid amount is required'], 400);
+            return new JsonResponse(['error' => 'amount_invalid'], 400);
         }
 
         try {
@@ -98,13 +99,13 @@ final class QrCodeEndpoint implements MiddlewareInterface
         $recipient = $configuration['recipient'];
 
         if ($iban === '' || $recipient === '') {
-            return new JsonResponse(['error' => 'SEPA settings incomplete'], 500);
+            return new JsonResponse(['error' => 'invalid_configuration'], 500);
         }
 
-        $withReceipt = !empty($params['withReceipt']);
-        $address = $withReceipt ? $this->getAddress($params['address'] ?? null) : [];
-        if ($address === null) {
-            return new JsonResponse(['error' => 'Invalid address data'], 400);
+        try {
+            $contact = DonationForm::contact($params, $configuration);
+        } catch (\InvalidArgumentException $exception) {
+            return new JsonResponse(['error' => $exception->getMessage()], 400);
         }
 
         $purpose = PurposeService::generate();
@@ -123,7 +124,7 @@ final class QrCodeEndpoint implements MiddlewareInterface
             to: $configuration['operatorMailEnabled'] ? $configuration['mailTo'] : '',
             amount: $amount,
             purpose: $purpose,
-            address: $address,
+            address: $contact['withReceipt'] ? $contact['address'] + ['email' => $contact['email']] : [],
         );
 
         $this->formTokenService->consume($formToken);
@@ -172,31 +173,4 @@ final class QrCodeEndpoint implements MiddlewareInterface
         return false;
     }
 
-    private function getAddress(mixed $address): ?array
-    {
-        if (!is_array($address)) {
-            return null;
-        }
-
-        $allowedFields = ['firstname', 'lastname', 'street', 'postalcode', 'location', 'email'];
-        $normalizedAddress = [];
-
-        foreach ($allowedFields as $field) {
-            $value = $address[$field] ?? '';
-            if (!is_string($value) || mb_strlen($value) > 255) {
-                return null;
-            }
-
-            $normalizedAddress[$field] = trim($value);
-        }
-
-        if (
-            $normalizedAddress['email'] !== ''
-            && filter_var($normalizedAddress['email'], FILTER_VALIDATE_EMAIL) === false
-        ) {
-            return null;
-        }
-
-        return $normalizedAddress;
-    }
 }

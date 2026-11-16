@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0" xmlns="urn:oasis:names:tc:xliff:document:1.1">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" product-name="sepa-donate">
+		<header/>
+		<body>
+			<trans-unit id="form.email.label">
+				<source>Email address</source>
+				<target>E-Mail-Adresse</target>
+			</trans-unit>
+			<trans-unit id="form.privacy">
+				<source>Privacy notice for the donation form</source>
+				<target>Datenschutzhinweise zum Spendenformular</target>
+			</trans-unit>
+			<trans-unit id="form.amount.label">
+				<source>Other amount</source>
+				<target>Individueller Betrag</target>
+			</trans-unit>
+			<trans-unit id="form.receipt.label">
+				<source>I would like a donation receipt</source>
+				<target>Ich möchte eine Spendenquittung erhalten</target>
+			</trans-unit>
+			<trans-unit id="form.firstname.label">
+				<source>First name</source>
+				<target>Vorname</target>
+			</trans-unit>
+			<trans-unit id="form.lastname.label">
+				<source>Last name</source>
+				<target>Nachname</target>
+			</trans-unit>
+			<trans-unit id="form.street.label">
+				<source>Street and house number</source>
+				<target>Straße und Hausnummer</target>
+			</trans-unit>
+			<trans-unit id="form.postalcode.label">
+				<source>Postal code</source>
+				<target>Postleitzahl</target>
+			</trans-unit>
+			<trans-unit id="form.location.label">
+				<source>City</source>
+				<target>Ort</target>
+			</trans-unit>
+			<trans-unit id="form.company.label">
+				<source>Company</source>
+				<target>Firma</target>
+			</trans-unit>
+			<trans-unit id="form.submit">
+				<source>Prepare bank transfer</source>
+				<target>Überweisung vorbereiten</target>
+			</trans-unit>
+			<trans-unit id="form.result.qr">
+				<source>EPC GiroCode for your transfer</source>
+				<target>EPC GiroCode für Ihre Überweisung</target>
+			</trans-unit>
+			<trans-unit id="form.result.amount">
+				<source>Amount</source>
+				<target>Betrag</target>
+			</trans-unit>
+			<trans-unit id="form.result.recipient">
+				<source>Recipient</source>
+				<target>Empfänger</target>
+			</trans-unit>
+			<trans-unit id="form.result.iban">
+				<source>IBAN</source>
+				<target>IBAN</target>
+			</trans-unit>
+			<trans-unit id="form.result.purpose">
+				<source>Payment reference</source>
+				<target>Verwendungszweck</target>
+			</trans-unit>
+			<trans-unit id="form.result.hint">
+				<source>Scan the QR code with your banking app. Check the details and complete the transfer with your bank.</source>
+				<target>Scannen Sie den QR-Code mit Ihrer Banking-App. Prüfen Sie die Angaben und führen Sie die Überweisung bei Ihrer Bank aus.</target>
+			</trans-unit>
+			<trans-unit id="form.message.site_missing">
+				<source>The donation form is not available on this site.</source>
+				<target>Das Spendenformular ist auf dieser Website nicht verfügbar.</target>
+			</trans-unit>
+			<trans-unit id="form.message.method_invalid">
+				<source>The request could not be submitted.</source>
+				<target>Das Formular konnte nicht gesendet werden.</target>
+			</trans-unit>
+			<trans-unit id="form.message.origin_invalid">
+				<source>Open the form on the donation website and try again.</source>
+				<target>Öffnen Sie das Formular auf der Spendenwebsite und versuchen Sie es erneut.</target>
+			</trans-unit>
+			<trans-unit id="form.message.request_invalid">
+				<source>Check your entries and try again.</source>
+				<target>Prüfen Sie Ihre Eingaben und versuchen Sie es erneut.</target>
+			</trans-unit>
+			<trans-unit id="form.message.token_invalid">
+				<source>The form is not ready or has expired. Wait a moment or reload the page and try again.</source>
+				<target>Das Formular ist noch nicht bereit oder abgelaufen. Warten Sie kurz oder laden Sie die Seite neu.</target>
+			</trans-unit>
+			<trans-unit id="form.message.rate_limited">
+				<source>Wait one minute before trying again.</source>
+				<target>Warten Sie eine Minute, bevor Sie es erneut versuchen.</target>
+			</trans-unit>
+			<trans-unit id="form.message.amount_invalid">
+				<source>Enter a valid amount between €0.01 and €999,999,999.99.</source>
+				<target>Geben Sie einen gültigen Betrag zwischen 0,01 € und 999.999.999,99 € ein.</target>
+			</trans-unit>
+			<trans-unit id="form.message.invalid_configuration">
+				<source>The donation form is temporarily unavailable.</source>
+				<target>Das Spendenformular ist vorübergehend nicht verfügbar.</target>
+			</trans-unit>
+			<trans-unit id="form.message.address_invalid">
+				<source>Complete all name and address fields for the donation receipt.</source>
+				<target>Füllen Sie alle Namens- und Adressfelder für die Spendenquittung aus.</target>
+			</trans-unit>
+			<trans-unit id="form.message.email_invalid">
+				<source>Enter a valid email address.</source>
+				<target>Geben Sie eine gültige E-Mail-Adresse ein.</target>
+			</trans-unit>
+			<trans-unit id="form.message.email_required">
+				<source>Enter your email address to continue.</source>
+				<target>Geben Sie Ihre E-Mail-Adresse ein, um fortzufahren.</target>
+			</trans-unit>
+			<trans-unit id="form.message.generic">
+				<source>The request failed. Please try again.</source>
+				<target>Die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es erneut.</target>
+			</trans-unit>
+			<trans-unit id="form.message.copy_failed">
+				<source>Copying failed. Select the text and copy it manually.</source>
+				<target>Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text manuell.</target>
+			</trans-unit>
+			<trans-unit id="form.message.prepared">
+				<source>Your transfer details are ready. Complete the transfer with your bank.</source>
+				<target>Ihre Überweisungsdaten sind bereit. Führen Sie die Überweisung bei Ihrer Bank aus.</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

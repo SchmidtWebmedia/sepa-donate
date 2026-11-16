@@ -19,6 +19,99 @@
 				<source>Amounts for Button Bar (comma-separated)</source>
 			</trans-unit>
 
+			<trans-unit id="form.email.label">
+				<source>Email address</source>
+			</trans-unit>
+			<trans-unit id="form.privacy">
+				<source>Privacy notice for the donation form</source>
+			</trans-unit>
+			<trans-unit id="form.amount.label">
+				<source>Other amount</source>
+			</trans-unit>
+			<trans-unit id="form.receipt.label">
+				<source>I would like a donation receipt</source>
+			</trans-unit>
+			<trans-unit id="form.firstname.label">
+				<source>First name</source>
+			</trans-unit>
+			<trans-unit id="form.lastname.label">
+				<source>Last name</source>
+			</trans-unit>
+			<trans-unit id="form.street.label">
+				<source>Street and house number</source>
+			</trans-unit>
+			<trans-unit id="form.postalcode.label">
+				<source>Postal code</source>
+			</trans-unit>
+			<trans-unit id="form.location.label">
+				<source>City</source>
+			</trans-unit>
+			<trans-unit id="form.company.label">
+				<source>Company</source>
+			</trans-unit>
+			<trans-unit id="form.submit">
+				<source>Prepare bank transfer</source>
+			</trans-unit>
+			<trans-unit id="form.result.qr">
+				<source>EPC GiroCode for your transfer</source>
+			</trans-unit>
+			<trans-unit id="form.result.amount">
+				<source>Amount</source>
+			</trans-unit>
+			<trans-unit id="form.result.recipient">
+				<source>Recipient</source>
+			</trans-unit>
+			<trans-unit id="form.result.iban">
+				<source>IBAN</source>
+			</trans-unit>
+			<trans-unit id="form.result.purpose">
+				<source>Payment reference</source>
+			</trans-unit>
+			<trans-unit id="form.result.hint">
+				<source>Scan the QR code with your banking app. Check the details and complete the transfer with your bank.</source>
+			</trans-unit>
+			<trans-unit id="form.message.site_missing">
+				<source>The donation form is not available on this site.</source>
+			</trans-unit>
+			<trans-unit id="form.message.method_invalid">
+				<source>The request could not be submitted.</source>
+			</trans-unit>
+			<trans-unit id="form.message.origin_invalid">
+				<source>Open the form on the donation website and try again.</source>
+			</trans-unit>
+			<trans-unit id="form.message.request_invalid">
+				<source>Check your entries and try again.</source>
+			</trans-unit>
+			<trans-unit id="form.message.token_invalid">
+				<source>The form is not ready or has expired. Wait a moment or reload the page and try again.</source>
+			</trans-unit>
+			<trans-unit id="form.message.rate_limited">
+				<source>Wait one minute before trying again.</source>
+			</trans-unit>
+			<trans-unit id="form.message.amount_invalid">
+				<source>Enter a valid amount between €0.01 and €999,999,999.99.</source>
+			</trans-unit>
+			<trans-unit id="form.message.invalid_configuration">
+				<source>The donation form is temporarily unavailable.</source>
+			</trans-unit>
+			<trans-unit id="form.message.address_invalid">
+				<source>Complete all name and address fields for the donation receipt.</source>
+			</trans-unit>
+			<trans-unit id="form.message.email_invalid">
+				<source>Enter a valid email address.</source>
+			</trans-unit>
+			<trans-unit id="form.message.email_required">
+				<source>Enter your email address to continue.</source>
+			</trans-unit>
+			<trans-unit id="form.message.generic">
+				<source>The request failed. Please try again.</source>
+			</trans-unit>
+			<trans-unit id="form.message.copy_failed">
+				<source>Copying failed. Select the text and copy it manually.</source>
+			</trans-unit>
+			<trans-unit id="form.message.prepared">
+				<source>Your transfer details are ready. Complete the transfer with your bank.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

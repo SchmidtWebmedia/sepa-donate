@@ -183,3 +183,9 @@ The actual payment is performed independently in the donor's banking application
 ## License
 
 GPL-2.0-or-later
+
+## Form settings and existing overrides
+
+The default form offers one email field. In `receipt` mode it is shown only for a receipt. In `optional` and `required` mode it is always shown. A receipt request requires all five address fields and an email. Turning off receipts hides the choice and ignores submitted address data. The optional privacy notice is a link, without a mandatory checkbox.
+
+If you override the form, start from the current default to include `receiptEnabled`, `emailMode`, `privacyLink`, the shared input named `email` inside `data-sepa-email-field`, the error region and localized message elements. Keep the existing hooks. The endpoint still accepts `address[email]` for a requested receipt, so older overrides remain compatible with the default mode. Keep address inputs inside `data-sepa-receipt-address`. Each instance receives a fresh token through the non-cacheable plugin.

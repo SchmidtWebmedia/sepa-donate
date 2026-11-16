@@ -13,6 +13,7 @@ ExtensionUtility::configurePlugin(
     [
         DonationController::class => 'form',
     ],
+    [DonationController::class => 'form'],
 );
 
 $GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][900]
