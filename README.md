@@ -22,7 +22,8 @@ SEPA Donate provides a lightweight donation flow directly inside TYPO3. Visitors
 - **Individual donation amounts** entered directly by the visitor.
 - **Unique payment purpose** generated for every prepared donation to make incoming transfers easier to identify.
 - **Optional donation receipt details** including name, address and email address.
-- **Notification emails** when a visitor prepares a donation, including receipt details when provided.
+- **Independent operator and donor emails**, with separate delivery status and targeted retries when storage is enabled.
+- **Optional announcement storage** and a TYPO3 backend module for documenting incoming payments, receipt dispatch, CSV export and scheduled cleanup.
 - **TYPO3 Site Set integration** for account and extension configuration.
 - **Multi-site support** with configuration resolved from the current TYPO3 site.
 - **Subdirectory support** by deriving the endpoint from the TYPO3 Site Base.
@@ -90,7 +91,7 @@ Configure the following settings for your TYPO3 site:
 
 Create a new content element on the page where the donation form should be displayed and select the plugin:
 
-**SEPA Donate — Spendenformular**
+**SEPA Donate — Donation form**
 
 The plugin renders the donation form and automatically includes the JavaScript and functional CSS required by the extension.
 
@@ -143,10 +144,13 @@ The controller provides the following template variables from the current TYPO3 
 | `{donationSettings.iban}` | IBAN of the donation account |
 | `{endpointPath}` | Site-aware QR-code endpoint path |
 | `{formToken}` | Short-lived form token |
+| `{receiptEnabled}` | Whether to offer a receipt |
+| `{emailMode}` | Email field mode |
+| `{privacyLink}` | Validated TYPO3 page link or HTTP(S) URL |
 
 Payment details and predefined amounts are read directly from the current site. The QR-code endpoint uses the same configuration provider, ensuring that displayed payment details and generated GiroCodes cannot diverge.
 
-The `data-sepa-*` attributes are the stable hooks used by the extension JavaScript and must be preserved. The field names used for submitted data, especially `address[...]`, `formToken` and `company`, must also remain unchanged.
+The `data-sepa-*` attributes are the stable hooks used by the extension JavaScript and must be preserved. Use `email` for the shared email address. Keep the `address[...]`, `formToken` and `company` input names and the existing receipt toggle hook.
 
 This separation allows the HTML structure and visual styling to be adapted extensively without coupling the JavaScript behavior to project-specific CSS classes.
 
@@ -161,30 +165,16 @@ The public QR-code endpoint includes several lightweight protection mechanisms w
 - a cryptographically random form token generated when the form is rendered,
 - a minimum token age of 2 seconds,
 - a token lifetime of 30 minutes,
-- single-use tokens that are removed after successful processing,
+- one operation per token, with identical retries returning the same transfer details,
 - same-origin validation when the browser sends an `Origin` header.
 
 These measures are intended to reduce automated endpoint and notification-mail abuse while keeping the donation flow frictionless for visitors.
 
 ## 8. How It Works
 
-The frontend sends the entered donation data to the extension endpoint. The endpoint path is derived from the current TYPO3 Site Base, so installations using a subdirectory are supported as well.
+The form posts to the endpoint under the current site language base. This includes sites and languages hosted in subdirectories. TYPO3 resolves the site before the endpoint validates the donation data and form token. For a new announcement, the endpoint generates the transfer details and, when enabled, stores the announcement before attempting either email. The browser then displays the GiroCode and reference.
 
-TYPO3 resolves the current site and the extension reads the SEPA configuration from its Site Settings. The extension then:
-
-1. validates the request and spam-prevention information,
-2. generates a unique donation payment purpose,
-3. creates an EPC GiroCode containing the configured account, amount and unstructured payment purpose,
-4. optionally sends a notification email,
-5. returns the QR code and payment information to the frontend.
-
-The generated payment purpose is stored in the EPC GiroCode as unstructured remittance information. It is not an ISO 11649 structured creditor reference.
-
-The actual payment is performed independently in the donor's banking application. The extension does not connect to a bank and does not verify incoming payments.
-
-## License
-
-GPL-2.0-or-later
+The generated payment reference is stored in the GiroCode as unstructured remittance information. The donor completes the transfer through their bank.
 
 ## Form settings and existing overrides
 
@@ -221,3 +211,50 @@ vendor/bin/typo3 sepa-donate:cleanup
 Without `--site`, the command checks all sites. In TYPO3 Scheduler, create an **Execute console commands** task for `sepa-donate:cleanup` and set the desired interval. Cleanup can continue after new storage is disabled. A valid configured folder is required to enable cleanup, and records in older folders are included if the folders still belong to the same site.
 
 The module's Delete action uses TYPO3 soft delete. The data remains in the database. The command physically removes announcements older than the configured duration that have neither a confirmed payment nor a recorded receipt dispatch, including eligible soft-deleted rows. This removes contact data and the associated reference, operation ID, payload fingerprint, locales and mail states. Confirmed payments are outside this cleanup even if soft-deleted. Mailboxes and backups are managed separately.
+
+## Complete site settings example
+
+In `config/sites/example/settings.yaml` use the structure below. Replace the example bank details, addresses and page UIDs before enabling the form. Apply the database schema after updating the extension, including when updating an installation that previously ran without storage.
+
+```yaml
+sepaDonate:
+  iban: DE89370400440532013000
+  bic: COBADEFFXXX
+  recipient: Example Association
+  buttonBarAmounts: '10,25,50,100'
+  form:
+    emailMode: optional
+    receiptEnabled: true
+    privacyLink: 't3://page?uid=42'
+  mail:
+    operatorEnabled: true
+    to: office@example.org
+    donorEnabled: true
+    fromAddress: donations@example.org
+    fromName: Example Association
+    replyTo: office@example.org
+  storage:
+    enabled: true
+    pid: 73
+    retentionDays: 0
+```
+
+## Development checks
+
+Run the PHP unit scripts and the simulated browser tests:
+
+```bash
+for test in Tests/*Test.php; do php "$test" || exit; done
+node --check Resources/Public/JavaScript/sepa_donate.js
+node Tests/FormJavaScriptTest.js
+```
+
+For integration tests, pass a local TYPO3 Composer project with the extension installed as a dependency and a PHP executable with PDO SQLite. The runner copies the dependency tree and creates a disposable project and SQLite database. It records emails locally with a test transport.
+
+```bash
+PHP_BIN=php8.4 bash Tests/Integration/run.sh /path/to/typo3-project
+```
+
+## License
+
+GPL-2.0-or-later

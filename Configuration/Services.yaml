@@ -7,6 +7,9 @@ services:
     Schmidtwebmedia\SepaDonate\:
         resource: '../Classes/*'
 
+    Schmidtwebmedia\SepaDonate\Middleware\QrCodeEndpoint:
+        public: true
+
     Schmidtwebmedia\SepaDonate\Command\CleanupCommand:
         tags:
             - name: console.command

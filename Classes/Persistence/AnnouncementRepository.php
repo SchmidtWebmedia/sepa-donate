@@ -21,10 +21,12 @@ final class AnnouncementRepository
 
     public function findOperation(string $site, string $operationId): ?array
     {
-        $row = $this->connection()->select(['*'], self::TABLE, [
-            'site_identifier' => $site,
-            'operation_id' => $operationId,
-        ])->fetchAssociative();
+        $query = $this->connection()->createQueryBuilder();
+        $query->getRestrictions()->removeAll();
+        $row = $query->select('*')->from(self::TABLE)->where(
+            $query->expr()->eq('site_identifier', $query->createNamedParameter($site)),
+            $query->expr()->eq('operation_id', $query->createNamedParameter($operationId)),
+        )->executeQuery()->fetchAssociative();
 
         return $row === false ? null : $row;
     }
