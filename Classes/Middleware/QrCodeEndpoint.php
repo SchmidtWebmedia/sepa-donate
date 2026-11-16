@@ -11,9 +11,10 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Schmidtwebmedia\SepaDonate\Persistence\AnnouncementRepository;
 use Schmidtwebmedia\SepaDonate\Persistence\SiteStorage;
 use Schmidtwebmedia\SepaDonate\Service\Amount;
+use Schmidtwebmedia\SepaDonate\Service\AnnouncementMail;
 use Schmidtwebmedia\SepaDonate\Service\DonationForm;
 use Schmidtwebmedia\SepaDonate\Service\FormTokenService;
-use Schmidtwebmedia\SepaDonate\Service\MailService;
+use Schmidtwebmedia\SepaDonate\Service\EndpointPath;
 use Schmidtwebmedia\SepaDonate\Service\PurposeService;
 use Schmidtwebmedia\SepaDonate\Service\QrCodeService;
 use Schmidtwebmedia\SepaDonate\Service\SepaConfigurationProvider;
@@ -21,16 +22,16 @@ use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Locking\LockFactory;
 use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use Psr\Log\LoggerInterface;
 
 final class QrCodeEndpoint implements MiddlewareInterface
 {
-    private const ENDPOINT_PATH = '/api/sepa-donate/qr-code';
     private const RATE_LIMIT_SECONDS = 60;
 
     public function __construct(
         private readonly QrCodeService $qrCodeService,
-        private readonly MailService $mailService,
+        private readonly AnnouncementMail $mail,
         private readonly FormTokenService $formTokenService,
         private readonly SepaConfigurationProvider $configurationProvider,
         private readonly CacheManager $cacheManager,
@@ -44,7 +45,7 @@ final class QrCodeEndpoint implements MiddlewareInterface
         ServerRequestInterface $request,
         RequestHandlerInterface $handler,
     ): ResponseInterface {
-        if (!str_ends_with($request->getUri()->getPath(), self::ENDPOINT_PATH)) {
+        if (!str_ends_with($request->getUri()->getPath(), EndpointPath::SUFFIX)) {
             return $handler->handle($request);
         }
 
@@ -53,7 +54,8 @@ final class QrCodeEndpoint implements MiddlewareInterface
             return new JsonResponse(['error' => 'site_missing'], 404);
         }
 
-        $expectedPath = rtrim($site->getBase()->getPath(), '/') . self::ENDPOINT_PATH;
+        $language = $request->getAttribute('language');
+        $expectedPath = EndpointPath::forSite($site, $language);
         if ($request->getUri()->getPath() !== $expectedPath) {
             return $handler->handle($request);
         }
@@ -141,29 +143,35 @@ final class QrCodeEndpoint implements MiddlewareInterface
             ];
             $response = $this->transferResponse($transfer, $size);
 
+            $operatorLocale = (string)$site->getDefaultLanguage()->getLocale();
+            $announcement = $transfer + [
+                'operation_id' => $operationId,
+                'site_identifier' => $siteId,
+                'pid' => $configuration['storagePid'],
+                'tstamp' => $transfer['crdate'],
+                'with_receipt' => (int)$contact['withReceipt'],
+                'email' => $contact['email'],
+                'operator_locale' => $operatorLocale,
+                'donor_locale' => $language instanceof SiteLanguage ? (string)$language->getLocale() : $operatorLocale,
+            ] + $contact['address'] + AnnouncementMail::initialStates($configuration, $contact['email']);
             if ($configuration['storageEnabled']) {
-                [$saved, $created] = $this->announcements->insertOrFind($transfer + [
-                    'operation_id' => $operationId,
-                    'site_identifier' => $siteId,
-                    'pid' => $configuration['storagePid'],
-                    'tstamp' => $transfer['crdate'],
-                    'with_receipt' => (int)$contact['withReceipt'],
-                    'email' => $contact['email'],
-                ] + $contact['address']);
+                [$saved, $created] = $this->announcements->insertOrFind($announcement);
                 if (!$created) {
                     return $this->replay($saved, $payloadHash, $size);
                 }
-            } else {
-                $cache->set($replayKey, $transfer, [], 1800);
             }
-            $this->formTokenService->consume($formToken);
-
-            $this->mailService->sendNotification(
-                to: $configuration['operatorMailEnabled'] ? $configuration['mailTo'] : '',
-                amount: Amount::decimal($cents),
-                purpose: $transfer['purpose'],
-                address: $contact['withReceipt'] ? $contact['address'] + ['email' => $contact['email']] : [],
-            );
+            try {
+                $this->formTokenService->consume($formToken);
+                if (!$configuration['storageEnabled']) {
+                    $cache->set($replayKey, $transfer, [], 1800);
+                }
+            } catch (\Exception $exception) {
+                if (!$configuration['storageEnabled']) {
+                    throw $exception;
+                }
+                $this->logger->warning('SEPA Donate could not consume a stored form token.', ['site' => $siteId]);
+            }
+            $this->mail->sendInitial($announcement, $configuration);
 
             return $response;
         } catch (\Exception $exception) {

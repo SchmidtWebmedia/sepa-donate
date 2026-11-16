@@ -1,0 +1,9 @@
+{intro -> f:format.raw()}
+
+{amountLine -> f:format.raw()}
+{recipientLine -> f:format.raw()}
+{ibanLine -> f:format.raw()}
+{purposeLine -> f:format.raw()}
+<f:if condition="{address}">
+{receiptLine -> f:format.raw()}
+</f:if>

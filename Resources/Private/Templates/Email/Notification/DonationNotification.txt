@@ -1,17 +1,12 @@
-<f:section name="Subject">Spende angekündigt — {purpose}</f:section>
-Eine Person hat über das Spendenformular eine Überweisung vorbereitet.
-Bitte prüfen Sie Ihren Kontoauszug auf eine Überweisung mit folgendem Verwendungszweck.
+{intro -> f:format.raw()}
 
-Verwendungszweck: {purpose}
-Betrag:           {amount -> f:format.currency(currencySign: '€', decimalSeparator: ',', thousandsSeparator: '.')}
-Datum:            {date -> f:format.date(format: 'd.m.Y H:i')} Uhr
+{amountLine -> f:format.raw()}
+{purposeLine -> f:format.raw()}
+{emailLine -> f:format.raw()}
 
-<f:if condition="{address}"><f:then>Spendenquittung gewünscht:
-
-  {address.firstname} {address.lastname}
-  {address.street}
-  {address.postalcode} {address.location}
-  {address.email}</f:then><f:else>Keine Spendenquittung gewünscht.</f:else></f:if>
-
-Bitte beachten: Diese Nachricht bestätigt keinen Zahlungseingang. Die Spende gilt erst als eingegangen,
-wenn die Überweisung mit dem Verwendungszweck "{purpose}" auf Ihrem Konto erscheint.
+{receiptLine -> f:format.raw()}
+<f:if condition="{address}">
+{address.firstname -> f:format.raw()} {address.lastname -> f:format.raw()}
+{address.street -> f:format.raw()}
+{address.postalcode -> f:format.raw()} {address.location -> f:format.raw()}
+</f:if>

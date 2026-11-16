@@ -23,6 +23,8 @@ CREATE TABLE tx_sepadonate_announcement (
     payment_status varchar(16) DEFAULT 'pending' NOT NULL,
     received_at int unsigned DEFAULT 0 NOT NULL,
     receipt_sent_at int unsigned DEFAULT 0 NOT NULL,
+    donor_locale varchar(80) DEFAULT 'en' NOT NULL,
+    operator_locale varchar(80) DEFAULT 'en' NOT NULL,
     operator_mail_status varchar(16) DEFAULT 'disabled' NOT NULL,
     donor_mail_status varchar(16) DEFAULT 'disabled' NOT NULL,
     PRIMARY KEY (uid),

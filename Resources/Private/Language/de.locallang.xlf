@@ -135,6 +135,50 @@
 				<source>This form has already been submitted. Reload the page to start another announcement.</source>
 				<target>Dieses Formular wurde bereits gesendet. Laden Sie die Seite für eine weitere Spendenankündigung neu.</target>
 			</trans-unit>
+			<trans-unit id="mail.operator.subject">
+				<source>Donation announcement – %s</source>
+				<target>Spende angekündigt – %s</target>
+			</trans-unit>
+			<trans-unit id="mail.donor.subject">
+				<source>Bank transfer information for your donation</source>
+				<target>Überweisungsinformationen zu Ihrer Spende</target>
+			</trans-unit>
+			<trans-unit id="mail.operator.intro">
+				<source>A visitor prepared a bank transfer using the donation form. Check your bank statement for incoming transfers with this reference.</source>
+				<target>Über das Spendenformular wurde eine Überweisung vorbereitet. Prüfen Sie Ihren Kontoauszug auf eingehende Überweisungen mit diesem Verwendungszweck.</target>
+			</trans-unit>
+			<trans-unit id="mail.donor.intro">
+				<source>Your transfer details are below. Complete the transfer with your bank.</source>
+				<target>Hier finden Sie Ihre Überweisungsdaten. Führen Sie die Überweisung bei Ihrer Bank aus.</target>
+			</trans-unit>
+			<trans-unit id="mail.amount">
+				<source>Amount: %s</source>
+				<target>Betrag: %s</target>
+			</trans-unit>
+			<trans-unit id="mail.purpose">
+				<source>Payment reference: %s</source>
+				<target>Verwendungszweck: %s</target>
+			</trans-unit>
+			<trans-unit id="mail.recipient">
+				<source>Recipient: %s</source>
+				<target>Empfänger: %s</target>
+			</trans-unit>
+			<trans-unit id="mail.iban">
+				<source>IBAN: %s</source>
+				<target>IBAN: %s</target>
+			</trans-unit>
+			<trans-unit id="mail.email">
+				<source>Email: %s</source>
+				<target>E-Mail: %s</target>
+			</trans-unit>
+			<trans-unit id="mail.receipt.requested">
+				<source>A donation receipt was requested.</source>
+				<target>Eine Spendenquittung wurde angefordert.</target>
+			</trans-unit>
+			<trans-unit id="mail.receipt.none">
+				<source>No donation receipt was requested.</source>
+				<target>Es wurde keine Spendenquittung angefordert.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

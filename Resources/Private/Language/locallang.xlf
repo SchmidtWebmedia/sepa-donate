@@ -118,6 +118,39 @@
 			<trans-unit id="form.message.operation_conflict">
 				<source>This form has already been submitted. Reload the page to start another announcement.</source>
 			</trans-unit>
+			<trans-unit id="mail.operator.subject">
+				<source>Donation announcement – %s</source>
+			</trans-unit>
+			<trans-unit id="mail.donor.subject">
+				<source>Bank transfer information for your donation</source>
+			</trans-unit>
+			<trans-unit id="mail.operator.intro">
+				<source>A visitor prepared a bank transfer using the donation form. Check your bank statement for incoming transfers with this reference.</source>
+			</trans-unit>
+			<trans-unit id="mail.donor.intro">
+				<source>Your transfer details are below. Complete the transfer with your bank.</source>
+			</trans-unit>
+			<trans-unit id="mail.amount">
+				<source>Amount: %s</source>
+			</trans-unit>
+			<trans-unit id="mail.purpose">
+				<source>Payment reference: %s</source>
+			</trans-unit>
+			<trans-unit id="mail.recipient">
+				<source>Recipient: %s</source>
+			</trans-unit>
+			<trans-unit id="mail.iban">
+				<source>IBAN: %s</source>
+			</trans-unit>
+			<trans-unit id="mail.email">
+				<source>Email: %s</source>
+			</trans-unit>
+			<trans-unit id="mail.receipt.requested">
+				<source>A donation receipt was requested.</source>
+			</trans-unit>
+			<trans-unit id="mail.receipt.none">
+				<source>No donation receipt was requested.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

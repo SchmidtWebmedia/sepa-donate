@@ -98,13 +98,15 @@ Visitors can select one of the configured donation amounts or enter an individua
 
 ## 5. Notification Emails
 
-When a GiroCode is generated, the extension can send a notification email to the address configured in `sepaDonate.mail.to`.
+Operator mail is sent when `sepaDonate.mail.operatorEnabled` is on and `sepaDonate.mail.to` is set. It contains the announced amount, reference, and supplied contact details. Donor mail is controlled independently by `sepaDonate.mail.donorEnabled` and needs a supplied email address. It contains the transfer instructions and asks the donor to complete the transfer with their bank.
 
-The notification contains the donation amount and generated payment purpose. If the visitor requested a donation receipt, the entered contact details are included as well.
+The donor uses the language of the submitted form. The operator uses the site's default language at submission. Both locales are saved with stored announcements and reused on retries. The operator address and sender settings come from the current site configuration. Empty sender and Reply-To overrides fall back to TYPO3's mail configuration.
 
-The notification indicates a **possible donation** only. Generating the QR code does not confirm that the bank transfer was actually executed or received.
+Override `Notification/DonationNotification.txt` or `Donor/TransferInformation.txt` using a higher numbered `$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths']` entry. The plain text templates receive translated lines, the selected `locale` and transfer data including `amount`, `purpose`, `recipient`, `iban` and `address`.
 
-Mail delivery uses the TYPO3 mail configuration.
+Each channel is handled separately. Mail errors are logged without contact details and the transfer details are still returned. Stored announcements track `pending`, `sending`, `sent`, `failed`, `limited` or `disabled` independently for each channel. A failed channel can be retried individually. Automatic repeats of the form operation do not resend mail. If a process stops while sending, the `sending` state is retained because transport acceptance may be unknown. Mail transport acceptance does not guarantee inbox delivery. Without storage, there are no delivery records or manual retries. Replay and recipient limits use TYPO3's hash cache and locking. Multi-node installations need a shared cache and locking strategy for those limits to apply across nodes.
+
+Public submissions initiate at most one donor mail attempt per recipient address per hour for the TYPO3 installation. Authorized manual retries of failed mails do not use this quota.
 
 ## 6. Templates and Styling
 
