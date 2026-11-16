@@ -136,6 +136,10 @@
                     completed = true;
                     qrImg.src = 'data:image/svg+xml;base64,' + data.qrCode;
                     purposeEl.textContent = data.purpose;
+                    for (const field of ['recipient', 'iban']) {
+                        const value = donationForm.querySelector('[data-sepa-result-' + field + ']');
+                        if (value) value.textContent = data[field];
+                    }
                     amountEl.textContent = formatAmount(data.amount);
                     confirmationEl.textContent = messages.get('prepared') || '';
 

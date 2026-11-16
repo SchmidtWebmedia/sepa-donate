@@ -112,6 +112,12 @@
 			<trans-unit id="form.message.prepared">
 				<source>Your transfer details are ready. Complete the transfer with your bank.</source>
 			</trans-unit>
+			<trans-unit id="form.message.processing_failed">
+				<source>The transfer details could not be prepared. Try again in one minute.</source>
+			</trans-unit>
+			<trans-unit id="form.message.operation_conflict">
+				<source>This form has already been submitted. Reload the page to start another announcement.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

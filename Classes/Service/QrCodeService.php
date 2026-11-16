@@ -15,7 +15,7 @@ class QrCodeService
         string $iban,
         string $bic,
         string $recipient,
-        float $amount,
+        string $amount,
         string $purpose,
         int $size = 200,
     ): string {
@@ -41,7 +41,7 @@ class QrCodeService
         string $iban,
         string $bic,
         string $recipient,
-        float $amount,
+        string $amount,
         string $purpose,
     ): string {
         // EPC069-12: structured reference remains empty, purpose is unstructured remittance information.
@@ -53,7 +53,7 @@ class QrCodeService
             $bic,
             $recipient,
             $iban,
-            'EUR' . number_format($amount, 2, '.', ''),
+            'EUR' . $amount,
             '',
             '',
             $purpose,

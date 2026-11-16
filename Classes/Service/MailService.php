@@ -15,7 +15,7 @@ class MailService
 
     public function sendNotification(
         string $to,
-        float $amount,
+        string $amount,
         string $purpose,
         array $address = [],
     ): void {

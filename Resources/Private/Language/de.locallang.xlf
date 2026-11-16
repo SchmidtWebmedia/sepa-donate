@@ -127,6 +127,14 @@
 				<source>Your transfer details are ready. Complete the transfer with your bank.</source>
 				<target>Ihre Überweisungsdaten sind bereit. Führen Sie die Überweisung bei Ihrer Bank aus.</target>
 			</trans-unit>
+			<trans-unit id="form.message.processing_failed">
+				<source>The transfer details could not be prepared. Try again in one minute.</source>
+				<target>Die Überweisungsdaten konnten nicht vorbereitet werden. Versuchen Sie es in einer Minute erneut.</target>
+			</trans-unit>
+			<trans-unit id="form.message.operation_conflict">
+				<source>This form has already been submitted. Reload the page to start another announcement.</source>
+				<target>Dieses Formular wurde bereits gesendet. Laden Sie die Seite für eine weitere Spendenankündigung neu.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

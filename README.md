@@ -189,3 +189,9 @@ GPL-2.0-or-later
 The default form offers one email field. In `receipt` mode it is shown only for a receipt. In `optional` and `required` mode it is always shown. A receipt request requires all five address fields and an email. Turning off receipts hides the choice and ignores submitted address data. The optional privacy notice is a link, without a mandatory checkbox.
 
 If you override the form, start from the current default to include `receiptEnabled`, `emailMode`, `privacyLink`, the shared input named `email` inside `data-sepa-email-field`, the error region and localized message elements. Keep the existing hooks. The endpoint still accepts `address[email]` for a requested receipt, so older overrides remain compatible with the default mode. Keep address inputs inside `data-sepa-receipt-address`. Each instance receives a fresh token through the non-cacheable plugin.
+
+## Store donation announcements
+
+Before enabling storage, apply the extension schema through **Admin Tools → Maintenance → Analyze Database Structure**. Create a system folder (UID greater than zero) inside the current site, set its UID as `sepaDonate.storage.pid` and enable `sepaDonate.storage.enabled`. A missing folder or one belonging to another site prevents creation. The extension stores validated contact data, transfer details and status fields. Amounts are stored as integer cents and the endpoint returns `amount` as a decimal string. IP addresses are used for throttling and are never included in the announcement record.
+
+An identical retry within 30 minutes reuses the transfer details and payment reference. Changing contact data or amount requires a new form token. Reload the page to start another announcement. The regular per-site/IP interval still applies to new announcements. When storage is disabled, the flow uses the TYPO3 hash cache to replay transfer details temporarily, and no announcement row is written.
