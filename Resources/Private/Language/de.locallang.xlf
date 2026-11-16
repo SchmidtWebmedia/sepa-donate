@@ -179,6 +179,190 @@
 				<source>No donation receipt was requested.</source>
 				<target>Es wurde keine Spendenquittung angefordert.</target>
 			</trans-unit>
+			<trans-unit id="backend.title">
+				<source>Donation announcements</source>
+				<target>Spendenankündigungen</target>
+			</trans-unit>
+			<trans-unit id="backend.description">
+				<source>Manage announced bank transfers, payment status and receipt status.</source>
+				<target>Angekündigte Überweisungen, Zahlungseingänge und Quittungsstatus verwalten.</target>
+			</trans-unit>
+			<trans-unit id="backend.updated">
+				<source>The action was completed.</source>
+				<target>Die Aktion wurde ausgeführt.</target>
+			</trans-unit>
+			<trans-unit id="backend.failed">
+				<source>The action could not be completed. Check the current status, date or mail configuration.</source>
+				<target>Die Aktion konnte nicht ausgeführt werden. Prüfen Sie den aktuellen Status, das Datum oder die Mailkonfiguration.</target>
+			</trans-unit>
+			<trans-unit id="backend.back">
+				<source>Back to announcements</source>
+				<target>Zurück zu den Spendenankündigungen</target>
+			</trans-unit>
+			<trans-unit id="backend.empty">
+				<source>No announcements match these filters.</source>
+				<target>Zu diesen Filtern wurden keine Spendenankündigungen gefunden.</target>
+			</trans-unit>
+			<trans-unit id="backend.field.created">
+				<source>Announced at (UTC)</source>
+				<target>Angekündigt am (UTC)</target>
+			</trans-unit>
+			<trans-unit id="backend.field.purpose">
+				<source>Payment reference</source>
+				<target>Verwendungszweck</target>
+			</trans-unit>
+			<trans-unit id="backend.field.amount">
+				<source>Amount</source>
+				<target>Betrag</target>
+			</trans-unit>
+			<trans-unit id="backend.field.contact">
+				<source>Contact</source>
+				<target>Kontakt</target>
+			</trans-unit>
+			<trans-unit id="backend.field.payment">
+				<source>Payment status</source>
+				<target>Zahlungsstatus</target>
+			</trans-unit>
+			<trans-unit id="backend.field.receipt">
+				<source>Donation receipt</source>
+				<target>Spendenquittung</target>
+			</trans-unit>
+			<trans-unit id="backend.field.operatorMail">
+				<source>Operator email</source>
+				<target>Betreiber-Mail</target>
+			</trans-unit>
+			<trans-unit id="backend.field.donorMail">
+				<source>Donor email</source>
+				<target>Spender-Mail</target>
+			</trans-unit>
+			<trans-unit id="backend.field.site">
+				<source>Site</source>
+				<target>Website</target>
+			</trans-unit>
+			<trans-unit id="backend.field.storage">
+				<source>Storage folder UID</source>
+				<target>UID des Speicherordners</target>
+			</trans-unit>
+			<trans-unit id="backend.field.recipient">
+				<source>Bank transfer recipient</source>
+				<target>Zahlungsempfänger</target>
+			</trans-unit>
+			<trans-unit id="backend.field.iban">
+				<source>IBAN</source>
+				<target>IBAN</target>
+			</trans-unit>
+			<trans-unit id="backend.field.email">
+				<source>Email address</source>
+				<target>E-Mail-Adresse</target>
+			</trans-unit>
+			<trans-unit id="backend.field.street">
+				<source>Street and house number</source>
+				<target>Straße und Hausnummer</target>
+			</trans-unit>
+			<trans-unit id="backend.field.location">
+				<source>Postal code and city</source>
+				<target>Postleitzahl und Ort</target>
+			</trans-unit>
+			<trans-unit id="backend.field.received">
+				<source>Date received</source>
+				<target>Datum des Zahlungseingangs</target>
+			</trans-unit>
+			<trans-unit id="backend.field.receiptDate">
+				<source>Receipt date sent</source>
+				<target>Versanddatum der Quittung</target>
+			</trans-unit>
+			<trans-unit id="backend.action.receive">
+				<source>Mark payment as received</source>
+				<target>Zahlungseingang markieren</target>
+			</trans-unit>
+			<trans-unit id="backend.action.undo_receive">
+				<source>Undo payment confirmation</source>
+				<target>Zahlungsbestätigung zurücknehmen</target>
+			</trans-unit>
+			<trans-unit id="backend.action.receipt_sent">
+				<source>Mark receipt as sent</source>
+				<target>Quittung als versendet markieren</target>
+			</trans-unit>
+			<trans-unit id="backend.action.undo_receipt">
+				<source>Undo receipt confirmation</source>
+				<target>Quittungsstatus zurücksetzen</target>
+			</trans-unit>
+			<trans-unit id="backend.action.retry_operator">
+				<source>Retry operator email</source>
+				<target>Betreiber-Mail erneut senden</target>
+			</trans-unit>
+			<trans-unit id="backend.action.retry_donor">
+				<source>Retry donor email</source>
+				<target>Spender-Mail erneut senden</target>
+			</trans-unit>
+			<trans-unit id="backend.action.delete">
+				<source>Delete announcement</source>
+				<target>Spendenankündigung löschen</target>
+			</trans-unit>
+			<trans-unit id="backend.filter.search">
+				<source>Reference, name or email</source>
+				<target>Verwendungszweck, Name oder E-Mail</target>
+			</trans-unit>
+			<trans-unit id="backend.filter.all">
+				<source>All</source>
+				<target>Alle</target>
+			</trans-unit>
+			<trans-unit id="backend.filter.from">
+				<source>From (UTC)</source>
+				<target>Von (UTC)</target>
+			</trans-unit>
+			<trans-unit id="backend.filter.until">
+				<source>Through (UTC)</source>
+				<target>Bis einschließlich (UTC)</target>
+			</trans-unit>
+			<trans-unit id="backend.filter.apply">
+				<source>Apply filters</source>
+				<target>Filter anwenden</target>
+			</trans-unit>
+			<trans-unit id="backend.payment.pending">
+				<source>Unconfirmed</source>
+				<target>Unbestätigt</target>
+			</trans-unit>
+			<trans-unit id="backend.payment.received">
+				<source>Payment received</source>
+				<target>Zahlung eingegangen</target>
+			</trans-unit>
+			<trans-unit id="backend.receipt.none">
+				<source>Not requested</source>
+				<target>Nicht angefordert</target>
+			</trans-unit>
+			<trans-unit id="backend.receipt.open">
+				<source>Requested</source>
+				<target>Angefordert</target>
+			</trans-unit>
+			<trans-unit id="backend.receipt.sent">
+				<source>Sent</source>
+				<target>Versendet</target>
+			</trans-unit>
+			<trans-unit id="backend.mail.disabled">
+				<source>Disabled or no recipient</source>
+				<target>Deaktiviert oder ohne Empfänger</target>
+			</trans-unit>
+			<trans-unit id="backend.mail.pending">
+				<source>Pending</source>
+				<target>Ausstehend</target>
+			</trans-unit>
+			<trans-unit id="backend.mail.sending">
+				<source>Sending or transport result unknown</source>
+				<target>Versand läuft oder Ergebnis unbekannt</target>
+			</trans-unit>
+			<trans-unit id="backend.mail.sent">
+				<source>Sent</source>
+				<target>Versendet</target>
+			</trans-unit>
+			<trans-unit id="backend.mail.failed">
+				<source>Failed</source>
+				<target>Fehlgeschlagen</target>
+			</trans-unit>
+			<trans-unit id="backend.mail.limited">
+				<source>Recipient limit reached</source>
+				<target>Empfängerlimit erreicht</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

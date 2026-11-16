@@ -151,6 +151,144 @@
 			<trans-unit id="mail.receipt.none">
 				<source>No donation receipt was requested.</source>
 			</trans-unit>
+			<trans-unit id="backend.title">
+				<source>Donation announcements</source>
+			</trans-unit>
+			<trans-unit id="backend.description">
+				<source>Manage announced bank transfers, payment status and receipt status.</source>
+			</trans-unit>
+			<trans-unit id="backend.updated">
+				<source>The action was completed.</source>
+			</trans-unit>
+			<trans-unit id="backend.failed">
+				<source>The action could not be completed. Check the current status, date or mail configuration.</source>
+			</trans-unit>
+			<trans-unit id="backend.back">
+				<source>Back to announcements</source>
+			</trans-unit>
+			<trans-unit id="backend.empty">
+				<source>No announcements match these filters.</source>
+			</trans-unit>
+			<trans-unit id="backend.field.created">
+				<source>Announced at (UTC)</source>
+			</trans-unit>
+			<trans-unit id="backend.field.purpose">
+				<source>Payment reference</source>
+			</trans-unit>
+			<trans-unit id="backend.field.amount">
+				<source>Amount</source>
+			</trans-unit>
+			<trans-unit id="backend.field.contact">
+				<source>Contact</source>
+			</trans-unit>
+			<trans-unit id="backend.field.payment">
+				<source>Payment status</source>
+			</trans-unit>
+			<trans-unit id="backend.field.receipt">
+				<source>Donation receipt</source>
+			</trans-unit>
+			<trans-unit id="backend.field.operatorMail">
+				<source>Operator email</source>
+			</trans-unit>
+			<trans-unit id="backend.field.donorMail">
+				<source>Donor email</source>
+			</trans-unit>
+			<trans-unit id="backend.field.site">
+				<source>Site</source>
+			</trans-unit>
+			<trans-unit id="backend.field.storage">
+				<source>Storage folder UID</source>
+			</trans-unit>
+			<trans-unit id="backend.field.recipient">
+				<source>Bank transfer recipient</source>
+			</trans-unit>
+			<trans-unit id="backend.field.iban">
+				<source>IBAN</source>
+			</trans-unit>
+			<trans-unit id="backend.field.email">
+				<source>Email address</source>
+			</trans-unit>
+			<trans-unit id="backend.field.street">
+				<source>Street and house number</source>
+			</trans-unit>
+			<trans-unit id="backend.field.location">
+				<source>Postal code and city</source>
+			</trans-unit>
+			<trans-unit id="backend.field.received">
+				<source>Date received</source>
+			</trans-unit>
+			<trans-unit id="backend.field.receiptDate">
+				<source>Receipt date sent</source>
+			</trans-unit>
+			<trans-unit id="backend.action.receive">
+				<source>Mark payment as received</source>
+			</trans-unit>
+			<trans-unit id="backend.action.undo_receive">
+				<source>Undo payment confirmation</source>
+			</trans-unit>
+			<trans-unit id="backend.action.receipt_sent">
+				<source>Mark receipt as sent</source>
+			</trans-unit>
+			<trans-unit id="backend.action.undo_receipt">
+				<source>Undo receipt confirmation</source>
+			</trans-unit>
+			<trans-unit id="backend.action.retry_operator">
+				<source>Retry operator email</source>
+			</trans-unit>
+			<trans-unit id="backend.action.retry_donor">
+				<source>Retry donor email</source>
+			</trans-unit>
+			<trans-unit id="backend.action.delete">
+				<source>Delete announcement</source>
+			</trans-unit>
+			<trans-unit id="backend.filter.search">
+				<source>Reference, name or email</source>
+			</trans-unit>
+			<trans-unit id="backend.filter.all">
+				<source>All</source>
+			</trans-unit>
+			<trans-unit id="backend.filter.from">
+				<source>From (UTC)</source>
+			</trans-unit>
+			<trans-unit id="backend.filter.until">
+				<source>Through (UTC)</source>
+			</trans-unit>
+			<trans-unit id="backend.filter.apply">
+				<source>Apply filters</source>
+			</trans-unit>
+			<trans-unit id="backend.payment.pending">
+				<source>Unconfirmed</source>
+			</trans-unit>
+			<trans-unit id="backend.payment.received">
+				<source>Payment received</source>
+			</trans-unit>
+			<trans-unit id="backend.receipt.none">
+				<source>Not requested</source>
+			</trans-unit>
+			<trans-unit id="backend.receipt.open">
+				<source>Requested</source>
+			</trans-unit>
+			<trans-unit id="backend.receipt.sent">
+				<source>Sent</source>
+			</trans-unit>
+			<trans-unit id="backend.mail.disabled">
+				<source>Disabled or no recipient</source>
+			</trans-unit>
+			<trans-unit id="backend.mail.pending">
+				<source>Pending</source>
+			</trans-unit>
+			<trans-unit id="backend.mail.sending">
+				<source>Sending or transport result unknown</source>
+			</trans-unit>
+			<trans-unit id="backend.mail.sent">
+				<source>Sent</source>
+			</trans-unit>
+			<trans-unit id="backend.mail.failed">
+				<source>Failed</source>
+			</trans-unit>
+			<trans-unit id="backend.mail.limited">
+				<source>Recipient limit reached</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

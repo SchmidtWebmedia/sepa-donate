@@ -1,0 +1,129 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+    <h1><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.title" /></h1>
+    <f:if condition="{updated}"><p class="alert alert-success" role="status"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.updated" /></p></f:if>
+    <f:if condition="{failed}"><p class="alert alert-danger" role="alert"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.failed" /></p></f:if>
+
+    <f:if condition="{record}">
+        <f:then>
+            <p><a href="{listUri}"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.back" /></a></p>
+            <h2>{record.purpose}</h2>
+            <dl class="row">
+                <f:for each="{record.detail}" as="value" key="key">
+                    <dt class="col-sm-4"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.field.{key}" /></dt>
+                    <dd class="col-sm-8">{value}</dd>
+                </f:for>
+            </dl>
+            <f:if condition="{writable}">
+                <form action="{actionUri}" method="post" class="d-grid gap-3">
+                    <input type="hidden" name="record" value="{record.uid}" />
+                    <input type="hidden" name="formToken" value="{formToken}" />
+                    <f:for each="{filters}" as="value" key="key">
+                        <input type="hidden" name="filters[{key}]" value="{value}" />
+                    </f:for>
+                    <div>
+                        <f:if condition="{record.payment_status} == 'received'">
+                            <f:then>
+                                <button class="btn btn-default" name="action" value="undo_receive"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.action.undo_receive" /></button>
+                            </f:then>
+                            <f:else>
+                                <label><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.field.received" />
+                                    <input type="date" name="receivedDate" value="{today}" max="{today}" />
+                                </label>
+                                <button class="btn btn-default" name="action" value="receive"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.action.receive" /></button>
+                            </f:else>
+                        </f:if>
+                    </div>
+                    <f:if condition="{record.receiptDate}">
+                        <f:then>
+                            <div><button class="btn btn-default" name="action" value="undo_receipt"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.action.undo_receipt" /></button></div>
+                        </f:then>
+                        <f:else>
+                            <f:if condition="{record.with_receipt} && {record.payment_status} == 'received'">
+                                <div>
+                                    <label><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.field.receiptDate" />
+                                        <input type="date" name="receiptDate" value="{today}" max="{today}" />
+                                    </label>
+                                    <button class="btn btn-default" name="action" value="receipt_sent"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.action.receipt_sent" /></button>
+                                </div>
+                            </f:if>
+                        </f:else>
+                    </f:if>
+                    <div>
+                        <f:if condition="{record.operator_mail_status} == 'failed'">
+                            <button class="btn btn-default" name="action" value="retry_operator"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.action.retry_operator" /></button>
+                        </f:if>
+                        <f:if condition="{record.donor_mail_status} == 'failed'">
+                            <button class="btn btn-default" name="action" value="retry_donor"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.action.retry_donor" /></button>
+                        </f:if>
+                    </div>
+                    <div><button class="btn btn-danger" name="action" value="delete"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.action.delete" /></button></div>
+                </form>
+            </f:if>
+        </f:then>
+        <f:else>
+            <form action="{baseUri}" method="get" class="d-flex flex-wrap align-items-end gap-2 mb-3">
+                <f:for each="{routeFields}" as="value" key="key"><input type="hidden" name="{key}" value="{value}" /></f:for>
+                <label><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.filter.search" />
+                    <input class="form-control" type="search" name="search" value="{filters.search}" />
+                </label>
+                <label><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.field.site" />
+                    <select class="form-select" name="site">
+                        <option value=""><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.filter.all" /></option>
+                        <f:for each="{sites}" as="site"><option value="{site}" {f:if(condition: '{site} == {filters.site}', then: 'selected')}>{site}</option></f:for>
+                    </select>
+                </label>
+                <label><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.field.payment" />
+                    <select class="form-select" name="payment">
+                        <option value=""><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.filter.all" /></option>
+                        <f:for each="{paymentOptions}" as="status">
+                            <option value="{status}" {f:if(condition: '{status} == {filters.payment}', then: 'selected')}><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.payment.{status}" /></option>
+                        </f:for>
+                    </select>
+                </label>
+                <label><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.field.receipt" />
+                    <select class="form-select" name="receipt">
+                        <option value=""><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.filter.all" /></option>
+                        <f:for each="{receiptOptions}" as="status">
+                            <option value="{status}" {f:if(condition: '{status} == {filters.receipt}', then: 'selected')}><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.receipt.{status}" /></option>
+                        </f:for>
+                    </select>
+                </label>
+                <f:for each="{dateFilters}" as="field">
+                    <label><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.filter.{field}" />
+                        <input class="form-control" type="date" name="{field}" value="{filters.{field}}" />
+                    </label>
+                </f:for>
+                <button class="btn btn-primary"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.filter.apply" /></button>
+            </form>
+            <f:if condition="{rows}">
+                <f:then>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead><tr><f:for each="{columns}" as="key">
+                                <th scope="col"><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.field.{key}" /></th>
+                            </f:for></tr></thead>
+                            <tbody>
+                                <f:for each="{rows}" as="row">
+                                    <tr>
+                                        <td>{row.created}</td>
+                                        <td><a href="{row.url}">{row.purpose}</a></td>
+                                        <td>{row.amount}</td>
+                                        <td>{row.firstname} {row.lastname}<br />{row.email}</td>
+                                        <td><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.payment.{row.payment_status}" /></td>
+                                        <td><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.receipt.{row.receiptStatus}" /></td>
+                                        <td><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.mail.{row.operator_mail_status}" /></td>
+                                        <td><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.mail.{row.donor_mail_status}" /></td>
+                                    </tr>
+                                </f:for>
+                            </tbody>
+                        </table>
+                    </div>
+                </f:then>
+                <f:else><p><f:translate key="LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:backend.empty" /></p></f:else>
+            </f:if>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

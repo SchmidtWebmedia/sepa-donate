@@ -197,3 +197,11 @@ If you override the form, start from the current default to include `receiptEnab
 Before enabling storage, apply the extension schema through **Admin Tools → Maintenance → Analyze Database Structure**. Create a system folder (UID greater than zero) inside the current site, set its UID as `sepaDonate.storage.pid` and enable `sepaDonate.storage.enabled`. A missing folder or one belonging to another site prevents creation. The extension stores validated contact data, transfer details and status fields. Amounts are stored as integer cents and the endpoint returns `amount` as a decimal string. IP addresses are used for throttling and are never included in the announcement record.
 
 An identical retry within 30 minutes reuses the transfer details and payment reference. Changing contact data or amount requires a new form token. Reload the page to start another announcement. The regular per-site/IP interval still applies to new announcements. When storage is disabled, the flow uses the TYPO3 hash cache to replay transfer details temporarily, and no announcement row is written.
+
+## Manage announcements in TYPO3
+
+Open **Web → Donation announcements** (TYPO3 13) or **Content → Donation announcements** (TYPO3 14) in the live workspace. Grant the module and read access to the **Donation announcements** table. Grant table write access and the storage folder's **Edit content** page permission for changes. Editors need the folder in their web mounts and permission to show it. The module verifies that the storage folder and the stored site agree. Keep existing folders in their original site, including when storage is turned off or a new folder is configured.
+
+Search by reference, name or email. Filter by site, announcement date (UTC), payment status and receipt status. Open a reference for the contact and transfer details. Mark an incoming payment with its date after checking it with the bank. The payment confirmation can be undone. For requested receipts, record dispatch separately after the payment is marked received. The extension does not generate or send a tax receipt.
+
+A failed operator or donor mail can be retried from the detail view if its channel is enabled. Delete uses TYPO3 DataHandler and marks the record as deleted (soft delete).
