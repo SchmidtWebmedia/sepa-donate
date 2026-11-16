@@ -88,7 +88,11 @@ final class QrCodeEndpoint implements MiddlewareInterface
             return new JsonResponse(['error' => 'Valid amount is required'], 400);
         }
 
-        $configuration = $this->configurationProvider->forSite($site);
+        try {
+            $configuration = $this->configurationProvider->forSite($site);
+        } catch (\DomainException) {
+            return new JsonResponse(['error' => 'invalid_configuration'], 500);
+        }
         $iban = $configuration['iban'];
         $bic = $configuration['bic'];
         $recipient = $configuration['recipient'];
@@ -116,7 +120,7 @@ final class QrCodeEndpoint implements MiddlewareInterface
         );
 
         $this->mailService->sendNotification(
-            to: $configuration['mailTo'],
+            to: $configuration['operatorMailEnabled'] ? $configuration['mailTo'] : '',
             amount: $amount,
             purpose: $purpose,
             address: $address,

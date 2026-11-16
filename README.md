@@ -67,15 +67,24 @@ Add **SEPA Donate** as a dependency to the Site Set used by your site. This load
 
 Configure the following settings for your TYPO3 site:
 
-| Setting | Description | Example |
-| --- | --- | --- |
-| `sepaDonate.iban` | IBAN of the donation account | `DE12345678901234567890` |
-| `sepaDonate.bic` | BIC of the bank | `COBADEFFXXX` |
-| `sepaDonate.recipient` | Name of the payment recipient | `Musterverein e.V.` |
-| `sepaDonate.buttonBarAmounts` | Comma-separated predefined donation amounts | `10,25,50,100` |
-| `sepaDonate.mail.to` | Recipient of donation notifications | `vorstand@musterverein.de` |
-
-The IBAN and recipient are required for generating the EPC GiroCode. If no notification address is configured, no notification email is sent.
+| Setting | Type | Default | Description | Example |
+| --- | --- | --- | --- | --- |
+| `sepaDonate.iban` | string | empty | Required account IBAN | `DE89370400440532013000` |
+| `sepaDonate.bic` | string | empty | Bank BIC | `COBADEFFXXX` |
+| `sepaDonate.recipient` | string | empty | Required payment recipient | `Musterverein e.V.` |
+| `sepaDonate.buttonBarAmounts` | string | empty | Comma-separated preset euros. Falls back to 10, 25, 50 and 100. | `10,25,50,100` |
+| `sepaDonate.form.emailMode` | string | `receipt` | `receipt`, `optional` or `required`. Requesting a receipt always requires an email. | `optional` |
+| `sepaDonate.form.receiptEnabled` | bool | `true` | Offer the receipt request and address fields. | `false` |
+| `sepaDonate.form.privacyLink` | string | empty | TYPO3 page link or HTTP(S) URL for the privacy notice. | `t3://page?uid=42` |
+| `sepaDonate.mail.operatorEnabled` | bool | `true` | Send operator notifications when a recipient is configured. | `false` |
+| `sepaDonate.mail.to` | string | empty | Recipient of operator notifications. | `vorstand@example.org` |
+| `sepaDonate.mail.donorEnabled` | bool | `false` | Send transfer information when the donor provides an email. Independent of operator mail and email requirements. | `true` |
+| `sepaDonate.mail.fromAddress` | string | empty | Sender address. Empty uses TYPO3's default address. | `donations@example.org` |
+| `sepaDonate.mail.fromName` | string | empty | Sender name. Empty uses TYPO3's default name. | `Musterverein` |
+| `sepaDonate.mail.replyTo` | string | empty | Optional reply address. | `office@example.org` |
+| `sepaDonate.storage.enabled` | bool | `false` | Save new announcements. Requires a positive storage PID. | `true` |
+| `sepaDonate.storage.pid` | int | `0` | Storage page UID within the current site. | `73` |
+| `sepaDonate.storage.retentionDays` | int | `0` | Days to retain unconfirmed announcements. Zero disables cleanup. A positive value requires a storage PID. | `90` |
 
 ## 4. Add the Donation Form
 

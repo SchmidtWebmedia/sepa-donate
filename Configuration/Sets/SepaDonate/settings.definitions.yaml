@@ -32,3 +32,73 @@ settings:
     category: sepaDonate
     type: string
     default: ''
+
+  sepaDonate.form.emailMode:
+    label: 'Email field mode'
+    category: sepaDonate
+    type: string
+    default: receipt
+    enum:
+      receipt: 'Only for a receipt'
+      optional: 'Always visible, optional'
+      required: 'Always required'
+
+  sepaDonate.form.receiptEnabled:
+    label: 'Offer donation receipts'
+    category: sepaDonate
+    type: bool
+    default: true
+
+  sepaDonate.form.privacyLink:
+    label: 'Privacy notice link'
+    category: sepaDonate
+    type: string
+    default: ''
+
+  sepaDonate.mail.operatorEnabled:
+    label: 'Enable operator notifications'
+    category: sepaDonate
+    type: bool
+    default: true
+
+  sepaDonate.mail.donorEnabled:
+    label: 'Enable donor emails'
+    category: sepaDonate
+    type: bool
+    default: false
+
+  sepaDonate.mail.fromAddress:
+    label: 'Sender email address'
+    category: sepaDonate
+    type: string
+    default: ''
+
+  sepaDonate.mail.fromName:
+    label: 'Sender name'
+    category: sepaDonate
+    type: string
+    default: ''
+
+  sepaDonate.mail.replyTo:
+    label: 'Reply-To email address'
+    category: sepaDonate
+    type: string
+    default: ''
+
+  sepaDonate.storage.enabled:
+    label: 'Store donation announcements'
+    category: sepaDonate
+    type: bool
+    default: false
+
+  sepaDonate.storage.pid:
+    label: 'Storage page ID'
+    category: sepaDonate
+    type: int
+    default: 0
+
+  sepaDonate.storage.retentionDays:
+    label: 'Retention of unconfirmed announcements (days)'
+    category: sepaDonate
+    type: int
+    default: 0
