@@ -289,6 +289,24 @@
 			<trans-unit id="backend.mail.limited">
 				<source>Recipient limit reached</source>
 			</trans-unit>
+			<trans-unit id="backend.export">
+				<source>Export filtered announcements as CSV</source>
+			</trans-unit>
+			<trans-unit id="backend.field.currency">
+				<source>Currency</source>
+			</trans-unit>
+			<trans-unit id="backend.field.firstname">
+				<source>First name</source>
+			</trans-unit>
+			<trans-unit id="backend.field.lastname">
+				<source>Last name</source>
+			</trans-unit>
+			<trans-unit id="backend.field.postalcode">
+				<source>Postal code</source>
+			</trans-unit>
+			<trans-unit id="backend.field.city">
+				<source>City</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

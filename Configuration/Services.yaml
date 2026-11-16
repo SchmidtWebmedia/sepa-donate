@@ -6,3 +6,9 @@ services:
 
     Schmidtwebmedia\SepaDonate\:
         resource: '../Classes/*'
+
+    Schmidtwebmedia\SepaDonate\Command\CleanupCommand:
+        tags:
+            - name: console.command
+              command: 'sepa-donate:cleanup'
+              schedulable: true

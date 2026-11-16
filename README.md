@@ -205,3 +205,19 @@ Open **Web → Donation announcements** (TYPO3 13) or **Content → Donation ann
 Search by reference, name or email. Filter by site, announcement date (UTC), payment status and receipt status. Open a reference for the contact and transfer details. Mark an incoming payment with its date after checking it with the bank. The payment confirmation can be undone. For requested receipts, record dispatch separately after the payment is marked received. The extension does not generate or send a tax receipt.
 
 A failed operator or donor mail can be retried from the detail view if its channel is enabled. Delete uses TYPO3 DataHandler and marks the record as deleted (soft delete).
+
+## Export and remove expired records
+
+Use **Export filtered announcements as CSV** in the module after applying filters. The download contains the authorized rows in the same order as the list. It uses UTF-8 with a BOM, comma delimiters, UTC ISO 8601 timestamps, ISO dates and decimal euros with a separate currency column. Headers and statuses use the backend user's language. Values that could be interpreted as spreadsheet formulas are prefixed with an apostrophe.
+
+Set `sepaDonate.storage.retentionDays` per site to enable cleanup. The default `0` disables it. Choose a duration that fits your organization's requirements. Preview and run with the extension's TYPO3 command:
+
+```bash
+vendor/bin/typo3 sepa-donate:cleanup --site example --dry-run
+vendor/bin/typo3 sepa-donate:cleanup --site example
+vendor/bin/typo3 sepa-donate:cleanup
+```
+
+Without `--site`, the command checks all sites. In TYPO3 Scheduler, create an **Execute console commands** task for `sepa-donate:cleanup` and set the desired interval. Cleanup can continue after new storage is disabled. A valid configured folder is required to enable cleanup, and records in older folders are included if the folders still belong to the same site.
+
+The module's Delete action uses TYPO3 soft delete. The data remains in the database. The command physically removes announcements older than the configured duration that have neither a confirmed payment nor a recorded receipt dispatch, including eligible soft-deleted rows. This removes contact data and the associated reference, operation ID, payload fingerprint, locales and mail states. Confirmed payments are outside this cleanup even if soft-deleted. Mailboxes and backups are managed separately.

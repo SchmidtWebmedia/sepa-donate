@@ -18,6 +18,7 @@ use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\FormProtection\FormProtectionFactory;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Http\Response;
+use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -61,6 +62,7 @@ final class AnnouncementsController
             'baseUri' => (string)$baseUri->withQuery(''),
             'routeFields' => $routeFields,
             'listUri' => (string)$this->uris->buildUriFromRoute(self::MODULE, $filters),
+            'exportUri' => (string)$this->uris->buildUriFromRoute(self::MODULE . '.export', $filters),
             'actionUri' => (string)$this->uris->buildUriFromRoute(self::MODULE . '.change'),
             'filters' => $filters,
             'sites' => array_keys($scope),
@@ -111,6 +113,26 @@ final class AnnouncementsController
         }
 
         return $view->assignMultiple($data)->renderResponse('Backend/Announcements');
+    }
+
+    public function export(ServerRequestInterface $request): ResponseInterface
+    {
+        $user = $this->user();
+        if ($user === null) {
+            return new Response('php://temp', 403);
+        }
+        $filters = AnnouncementList::filters($request->getQueryParams());
+        $rows = $this->list->filtered($this->list->scope($user), $filters);
+        $stream = fopen('php://temp', 'w+b');
+        AnnouncementCsv::write($stream, $rows, $this->languages->createFromUserPreferences($user));
+        rewind($stream);
+
+        return new Response(new Stream($stream), 200, [
+            'Content-Type' => 'text/csv; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="donation-announcements-' . gmdate('Y-m-d') . '.csv"',
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function change(ServerRequestInterface $request): ResponseInterface

@@ -363,6 +363,30 @@
 				<source>Recipient limit reached</source>
 				<target>Empfängerlimit erreicht</target>
 			</trans-unit>
+			<trans-unit id="backend.export">
+				<source>Export filtered announcements as CSV</source>
+				<target>Gefilterte Spendenankündigungen als CSV exportieren</target>
+			</trans-unit>
+			<trans-unit id="backend.field.currency">
+				<source>Currency</source>
+				<target>Währung</target>
+			</trans-unit>
+			<trans-unit id="backend.field.firstname">
+				<source>First name</source>
+				<target>Vorname</target>
+			</trans-unit>
+			<trans-unit id="backend.field.lastname">
+				<source>Last name</source>
+				<target>Nachname</target>
+			</trans-unit>
+			<trans-unit id="backend.field.postalcode">
+				<source>Postal code</source>
+				<target>Postleitzahl</target>
+			</trans-unit>
+			<trans-unit id="backend.field.city">
+				<source>City</source>
+				<target>Ort</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

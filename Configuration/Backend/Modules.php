@@ -19,6 +19,7 @@ return [
         ],
         'routes' => [
             '_default' => ['target' => AnnouncementsController::class . '::index', 'methods' => ['GET']],
+            'export' => ['target' => AnnouncementsController::class . '::export', 'methods' => ['GET']],
             'change' => ['target' => AnnouncementsController::class . '::change', 'methods' => ['POST']],
         ],
     ],
