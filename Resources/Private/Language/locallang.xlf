@@ -444,6 +444,9 @@
 			<trans-unit id="extsettings.button_bar_amounts">
 				<source>Amounts for Button Bar (comma-separated)</source>
 			</trans-unit>
+			<trans-unit id="settings.baseTheme">
+				<source>SEPA Donate — Base theme (optional)</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

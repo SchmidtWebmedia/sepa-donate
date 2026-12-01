@@ -1,0 +1,240 @@
+/*
+ * Optional SEPA Donate base theme.
+ * Loaded only by the schmidtwebmedia/sepa-donate-base-theme Site Set.
+ * Override these custom properties in your site package to adapt the palette.
+ */
+.donation-form {
+    --sepa-accent: #1d4ed8;
+    --sepa-accent-hover: #1e40af;
+    --sepa-on-accent: #fff;
+    --sepa-text: #172033;
+    --sepa-muted: #475569;
+    --sepa-border: #94a3b8;
+    --sepa-surface: #fff;
+    --sepa-surface-soft: #f1f5f9;
+    --sepa-error: #b91c1c;
+    --sepa-radius: 0.5rem;
+
+    box-sizing: border-box;
+    max-width: 42rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--sepa-border);
+    border-radius: calc(var(--sepa-radius) * 2);
+    background: var(--sepa-surface);
+    color: var(--sepa-text);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.donation-form *,
+.donation-form *::before,
+.donation-form *::after {
+    box-sizing: border-box;
+}
+
+.donation-form .donation-amount__preoptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.donation-form .donation-amount__btn,
+.donation-form .donation-submit__btn {
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--sepa-border);
+    border-radius: var(--sepa-radius);
+    background: var(--sepa-surface);
+    color: var(--sepa-text);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.donation-form .donation-amount__btn {
+    flex: 1 1 5rem;
+}
+
+.donation-form .donation-amount__btn:hover {
+    border-color: var(--sepa-accent);
+    background: var(--sepa-surface-soft);
+}
+
+.donation-form .donation-amount__btn.is-active,
+.donation-form .donation-submit__btn {
+    border-color: var(--sepa-accent);
+    background: var(--sepa-accent);
+    color: var(--sepa-on-accent);
+}
+
+.donation-form .donation-submit__btn:hover:not(:disabled) {
+    background: var(--sepa-accent-hover);
+}
+
+.donation-form .donation-submit__btn {
+    width: 100%;
+}
+
+.donation-form .donation-submit__btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.donation-form .donation-submit__btn.is-loading {
+    cursor: progress;
+}
+
+.donation-form :is(button, input, a, [data-sepa-copy]):focus-visible {
+    outline: 3px solid var(--sepa-accent);
+    outline-offset: 3px;
+}
+
+.donation-form .donation-amount__label,
+.donation-form .donation-address__label {
+    display: block;
+    font-weight: 600;
+}
+
+.donation-form .donation-amount__input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.375rem;
+}
+
+.donation-form .donation-amount__input,
+.donation-form .donation-address__input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--sepa-border);
+    border-radius: var(--sepa-radius);
+    background: var(--sepa-surface);
+    color: var(--sepa-text);
+    font: inherit;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.donation-form .donation-address__input {
+    margin-top: 0.375rem;
+}
+
+.donation-form input[aria-invalid="true"] {
+    border-color: var(--sepa-error);
+}
+
+.donation-form .donation-receipt,
+.donation-form .donation-submit,
+.donation-form > .donation-address__field {
+    margin-top: 1.5rem;
+}
+
+.donation-form .donation-receipt__toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+}
+
+.donation-form .donation-receipt__checkbox {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.125rem 0 0;
+    accent-color: var(--sepa-accent);
+}
+
+.donation-form .donation-receipt__address > * {
+    margin-top: 1rem;
+}
+
+.donation-form .donation-address__group {
+    display: grid;
+    gap: 1rem;
+}
+
+.donation-form a {
+    color: var(--sepa-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.donation-form [data-sepa-error]:not(:empty) {
+    margin: 1rem 0;
+    padding: 0.75rem;
+    border-inline-start: 3px solid var(--sepa-error);
+    color: var(--sepa-error);
+    overflow-wrap: anywhere;
+}
+
+.donation-form .donation-result {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sepa-border);
+}
+
+.donation-form .donation-result.is-visible {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.donation-form .donation-result__qr {
+    padding: 0.75rem;
+    justify-self: start;
+    background: #fff;
+}
+
+.donation-form .donation-result__qr-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.donation-form .donation-result__info {
+    min-width: 0;
+}
+
+.donation-form .donation-result__data {
+    margin: 0;
+}
+
+.donation-form .donation-result__label {
+    color: var(--sepa-muted);
+    font-size: 0.875rem;
+}
+
+.donation-form .donation-result__value {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.donation-form .donation-result__value--mono {
+    font-family: ui-monospace, monospace;
+}
+
+.donation-form .donation-result__hint {
+    color: var(--sepa-muted);
+}
+
+.donation-form .donation-result__confirmation {
+    font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+    .donation-form .donation-address__group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .donation-form .donation-result.is-visible {
+        grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+        align-items: start;
+    }
+}

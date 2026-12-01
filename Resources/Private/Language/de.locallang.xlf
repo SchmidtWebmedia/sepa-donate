@@ -591,6 +591,10 @@
 				<source>Amounts for Button Bar (comma-separated)</source>
 				<target>Vorgegebene Beträge (durch Kommas getrennt)</target>
 			</trans-unit>
+			<trans-unit id="settings.baseTheme">
+				<source>SEPA Donate — Base theme (optional)</source>
+				<target>SEPA Donate — Basis-Theme (optional)</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

@@ -133,6 +133,33 @@ plugin.tx_sepadonate {
 }
 ```
 
+### Optional base theme
+
+The extension includes a responsive base theme with styled amount buttons, form fields, receipt details, transfer results and visible keyboard focus. It inherits the website's font.
+
+To enable it in TYPO3 13 or 14:
+
+1. Open **Site Management → Sites** and edit the relevant site.
+2. Add **SEPA Donate — Base theme (optional)** under **Sets for this Site** (German label **SEPA Donate — Basis-Theme (optional)**).
+3. Save the site and clear frontend caches.
+
+The set identifier is `schmidtwebmedia/sepa-donate-base-theme`. It depends on the main SEPA Donate set and loads `Resources/Public/Css/base_theme.css` through TypoScript. Adding the main set alone keeps the form's existing functional styling. Remove the base theme set to disable the additional styling.
+
+The theme targets the default template's CSS classes inside `.donation-form`. Custom template overrides need to preserve those classes to use this theme. The JavaScript hooks continue to work independently of these classes.
+
+Adapt the theme in a stylesheet loaded after it, for example:
+
+```css
+.donation-form {
+    --sepa-accent: #166534;
+    --sepa-accent-hover: #14532d;
+    --sepa-on-accent: #fff;
+    --sepa-radius: 0.75rem;
+}
+```
+
+Further variables are `--sepa-text`, `--sepa-muted`, `--sepa-border`, `--sepa-surface`, `--sepa-surface-soft` and `--sepa-error`. Choose accessible text and background combinations when changing colors.
+
 ### Template contract
 
 CSS classes and HTML IDs are not part of the JavaScript API and can be changed freely when overriding the template.
@@ -156,7 +183,7 @@ The `data-sepa-*` attributes are the stable hooks used by the extension JavaScri
 
 This separation allows the HTML structure and visual styling to be adapted extensively without coupling the JavaScript behavior to project-specific CSS classes.
 
-The CSS shipped by the extension contains only the functional behavior required by the form. Project-specific styling should normally be provided by the SitePackage.
+The CSS shipped by the extension contains only the functional behavior required by the form. Use the optional base theme below or provide project-specific styling in the SitePackage.
 
 ## 7. Spam Prevention
 

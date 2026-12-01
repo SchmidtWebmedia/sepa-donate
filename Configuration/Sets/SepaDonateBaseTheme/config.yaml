@@ -1,0 +1,4 @@
+name: schmidtwebmedia/sepa-donate-base-theme
+label: 'LLL:EXT:sepa_donate/Resources/Private/Language/locallang.xlf:settings.baseTheme'
+dependencies:
+  - schmidtwebmedia/sepa-donate
