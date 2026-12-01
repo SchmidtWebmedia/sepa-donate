@@ -49,6 +49,10 @@ final class AnnouncementsController
             return new Response('php://temp', 403);
         }
 
+        if (!$this->repository->hasCompleteSchema()) {
+            return $this->schemaNotice($request);
+        }
+
         $query = $request->getQueryParams();
         $filters = AnnouncementList::filters($query);
         $scope = $this->list->scope($user);
@@ -121,6 +125,9 @@ final class AnnouncementsController
         if ($user === null) {
             return new Response('php://temp', 403);
         }
+        if (!$this->repository->hasCompleteSchema()) {
+            return $this->schemaNotice($request);
+        }
         $filters = AnnouncementList::filters($request->getQueryParams());
         $rows = $this->list->filtered($this->list->scope($user), $filters);
         $stream = fopen('php://temp', 'w+b');
@@ -146,6 +153,9 @@ final class AnnouncementsController
                 ->validateToken($body['formToken'], self::MODULE, 'change', (string)$id)
         ) {
             return new Response('php://temp', 403);
+        }
+        if (!$this->repository->hasCompleteSchema()) {
+            return $this->schemaNotice($request);
         }
         $row = $this->list->find($id, $user, true);
         if ($row === null) {
@@ -200,6 +210,14 @@ final class AnnouncementsController
             'record' => $id,
             'notice' => $success ? 'updated' : 'failed',
         ]), 303);
+    }
+
+    private function schemaNotice(ServerRequestInterface $request): ResponseInterface
+    {
+        $labels = $this->languages->createFromUserPreferences($this->user());
+        $view = $this->templates->create($request);
+        $view->setTitle($labels->sL(self::LABELS . 'backend.title'));
+        return $view->renderResponse('Backend/SchemaNotice')->withStatus(503);
     }
 
     private function user(): ?BackendUserAuthentication

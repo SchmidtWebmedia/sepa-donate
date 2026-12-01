@@ -172,6 +172,9 @@ check(count($temporaryMails) === $mailCount + 1
 check((int)$connection->count('*', $table, []) === 2, 'The disabled-storage mode wrote a record.');
 
 $admin = new class extends BackendUserAuthentication {
+    public function setAndSaveSessionData($key, $data) {}
+    public function getModuleData($module, $type = ''): mixed { return null; }
+
     public function getSessionData($key)
     {
         return $key === 'formProtectionSessionToken' ? 'integration-test-session' : null;
@@ -305,7 +308,28 @@ check($languages->create('de_DE')->sL($labelPrefix . 'settings.storage.pid') ===
 check($languages->create('fr_FR')->sL($labelPrefix . 'mail.donor.subject') === 'Bank transfer information for your donation',
     'A missing translation did not fall back to English.');
 
+check($repository->hasCompleteSchema(), 'The current schema was not recognized.');
+$admin->user['lang'] = 'en';
+$GLOBALS['LANG'] = $languages->createFromUserPreferences($admin);
+$schemaRequest = $backendRequest->withAttribute('route', new \TYPO3\CMS\Backend\Routing\Route('/', [
+    'packageName' => 'schmidtwebmedia/sepa-donate',
+    '_identifier' => 'web_sepa_donate',
+]));
+$schemaRequest = $schemaRequest->withAttribute('normalizedParams',
+    \TYPO3\CMS\Core\Http\NormalizedParams::createFromRequest($schemaRequest));
+$GLOBALS['TYPO3_REQUEST'] = $schemaRequest;
+$connection->executeStatement('ALTER TABLE ' . $table . ' RENAME COLUMN site_identifier TO missing_site');
+check(!$repository->hasCompleteSchema(), 'A missing required column was not detected.');
+foreach (['index', 'export'] as $method) {
+    $notice = $controller->$method($schemaRequest);
+    check($notice->getStatusCode() === 503 && str_contains((string)$notice->getBody(), 'database needs an update'),
+        'Missing column did not produce the backend update notice.');
+}
+$connection->executeStatement('ALTER TABLE ' . $table . ' RENAME COLUMN missing_site TO site_identifier');
+check($repository->hasCompleteSchema(), 'The updated schema was not detected without a restart.');
 $connection->executeStatement('DROP TABLE ' . $table);
+check(!$repository->hasCompleteSchema(), 'A missing table was not detected.');
+check($controller->index($schemaRequest)->getStatusCode() === 503, 'Missing table did not produce the update notice.');
 $failure = submit($endpoint, $site, ['formToken' => $tokens->generate($site), 'amount' => '7'], '192.0.2.4');
 check($failure === [503, ['error' => 'processing_failed']], 'Storage failure was reported as success.');
 

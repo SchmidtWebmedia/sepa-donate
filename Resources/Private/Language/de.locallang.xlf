@@ -595,6 +595,10 @@
 				<source>SEPA Donate — Base theme (optional)</source>
 				<target>SEPA Donate — Basis-Theme (optional)</target>
 			</trans-unit>
+			<trans-unit id="backend.schemaMissing">
+				<source>The donation database needs an update. Run the TYPO3 database comparison in Maintenance and apply the extension schema, then reload this module.</source>
+				<target>Die Spendendatenbank benötigt ein Update. Führen Sie den TYPO3-Datenbankvergleich unter Maintenance aus und übernehmen Sie das Extension-Schema. Laden Sie danach dieses Modul neu.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

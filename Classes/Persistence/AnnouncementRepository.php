@@ -19,6 +19,22 @@ final class AnnouncementRepository
         return $this->pool->getConnectionForTable(self::TABLE);
     }
 
+    public function hasCompleteSchema(): bool
+    {
+        $manager = $this->connection()->createSchemaManager();
+        if (!$manager->tablesExist([self::TABLE])) {
+            return false;
+        }
+        $columns = $manager->listTableColumns(self::TABLE);
+        $required = [
+            'uid', 'pid', 'crdate', 'tstamp', 'deleted', 'site_identifier', 'operation_id', 'payload_hash',
+            'purpose', 'amount_cents', 'currency', 'recipient', 'iban', 'bic', 'email', 'with_receipt',
+            'firstname', 'lastname', 'street', 'postalcode', 'location', 'payment_status', 'received_at',
+            'receipt_sent_at', 'operator_mail_status', 'donor_mail_status', 'donor_locale', 'operator_locale',
+        ];
+        return array_diff($required, array_keys($columns)) === [];
+    }
+
     public function findOperation(string $site, string $operationId): ?array
     {
         $query = $this->connection()->createQueryBuilder();

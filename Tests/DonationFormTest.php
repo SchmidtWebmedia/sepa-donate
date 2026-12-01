@@ -42,4 +42,14 @@ if (DonationForm::contact($oldRequest, ['emailMode' => 'receipt', 'receiptEnable
 ) {
     throw new RuntimeException('Unexpected legacy email or privacy link handling');
 }
+foreach (['21', '21#c2', 't3://page?uid=21#c2', 'https://example.org/privacy#contact'] as $link) {
+    if (DonationForm::privacyLink($link) !== $link) {
+        throw new RuntimeException('Valid privacy link was rejected.');
+    }
+}
+foreach (['t3://page?uid=0#c2', 't3://page?uid=21#<script>', 'javascript:alert(1)'] as $link) {
+    if (DonationForm::privacyLink($link) !== '') {
+        throw new RuntimeException('Unsafe privacy link was accepted.');
+    }
+}
 echo "Donation form checks passed\n";

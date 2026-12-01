@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Schmidtwebmedia\SepaDonate\Service;
 
 use TYPO3\CMS\Core\Site\Entity\Site;
+use Symfony\Component\Validator\Constraints\Iban;
+use Symfony\Component\Validator\Validation;
 
 final class SepaConfigurationProvider
 {
@@ -13,6 +15,14 @@ final class SepaConfigurationProvider
     public function forSite(Site $site): array
     {
         $settings = $site->getSettings();
+
+        $iban = strtoupper(preg_replace('/\s+/u', '', (string)$settings->get('sepaDonate.iban')) ?? '');
+        $bic = strtoupper(trim((string)$settings->get('sepaDonate.bic')));
+        if (($iban !== '' && count(Validation::createValidator()->validate($iban, new Iban())) > 0)
+            || ($bic !== '' && !preg_match('/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}(?:[A-Z0-9]{3})?$/D', $bic))
+        ) {
+            throw new \DomainException('Invalid SEPA Donate bank settings.');
+        }
 
         $emailMode = $settings->get('sepaDonate.form.emailMode', 'receipt');
         $storageEnabled = self::boolean($site, 'storage.enabled', false);
@@ -26,8 +36,8 @@ final class SepaConfigurationProvider
         }
 
         return [
-            'iban' => trim((string)$settings->get('sepaDonate.iban')),
-            'bic' => trim((string)$settings->get('sepaDonate.bic')),
+            'iban' => $iban,
+            'bic' => $bic,
             'recipient' => trim((string)$settings->get('sepaDonate.recipient')),
             'buttonBarAmounts' => $this->parseAmounts(
                 (string)$settings->get('sepaDonate.buttonBarAmounts')

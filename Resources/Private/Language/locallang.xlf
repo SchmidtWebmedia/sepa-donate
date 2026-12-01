@@ -447,6 +447,9 @@
 			<trans-unit id="settings.baseTheme">
 				<source>SEPA Donate — Base theme (optional)</source>
 			</trans-unit>
+			<trans-unit id="backend.schemaMissing">
+				<source>The donation database needs an update. Run the TYPO3 database comparison in Maintenance and apply the extension schema, then reload this module.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

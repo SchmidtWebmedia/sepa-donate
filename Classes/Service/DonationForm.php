@@ -47,7 +47,7 @@ final class DonationForm
 
     public static function privacyLink(string $link): string
     {
-        if (preg_match('~^(?:[1-9][0-9]*|t3://page\?uid=[1-9][0-9]*)$~D', $link)) {
+        if (preg_match('~^(?:[1-9][0-9]*|t3://page\?uid=[1-9][0-9]*)(?:#[A-Za-z0-9_.:-]+)?$~D', $link)) {
             return $link;
         }
         if (preg_match('~^https?://~i', $link) && filter_var($link, FILTER_VALIDATE_URL)) {

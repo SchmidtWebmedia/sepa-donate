@@ -301,3 +301,19 @@ PHP_BIN=php8.4 bash Tests/Integration/run.sh /path/to/typo3-project
 ## License
 
 GPL-2.0-or-later
+
+### Configuration validation and database updates
+
+IBAN values are normalized to uppercase without whitespace and checked for the country-specific format and checksum. An optional BIC must contain 8 or 11 valid characters. Invalid bank settings prevent preparing a transfer. The normalized values are used in the form, database and emails.
+
+Internal privacy links accept a page UID or a TYPO3 page link with an optional section anchor, for example `t3://page?uid=42#c123`.
+
+If the announcement table or required columns are missing, the backend module displays an update notice. Apply the extension schema using TYPO3's database comparison, then reload the module. Local development setups that link individual extension files must include `ext_tables.sql` when refreshing the checkout.
+
+For the existing `.Build/13` and `.Build/14` development installations, refresh the SQL links before running TYPO3's database comparison:
+
+```bash
+bash Tests/Integration/refresh-local-schema.sh
+```
+
+Install the updated Composer requirements before deploying this version. Bank account validation uses `symfony/validator`.

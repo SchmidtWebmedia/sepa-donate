@@ -1,0 +1,514 @@
+[
+  {
+    "case": "preset-custom",
+    "passed": true,
+    "details": {
+      "page_status": 200
+    }
+  },
+  {
+    "case": "preset-empty",
+    "passed": true,
+    "details": {
+      "buttons": [
+        "10",
+        "25",
+        "50",
+        "100"
+      ]
+    }
+  },
+  {
+    "case": "preset-invalid",
+    "passed": true,
+    "details": {
+      "buttons": [
+        "7"
+      ]
+    }
+  },
+  {
+    "case": "privacy-external",
+    "passed": true,
+    "details": {
+      "page_status": 200,
+      "link_visible": true
+    }
+  },
+  {
+    "case": "privacy-internal",
+    "passed": true,
+    "details": {
+      "page_status": 200,
+      "link_visible": true
+    }
+  },
+  {
+    "case": "privacy-empty",
+    "passed": true,
+    "details": {
+      "page_status": 200,
+      "link_visible": false
+    }
+  },
+  {
+    "case": "privacy-invalid",
+    "passed": true,
+    "details": {
+      "page_status": 200,
+      "link_visible": false
+    }
+  },
+  {
+    "case": "headers-both",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-39D870B7193CF0CE0A784E95543383B3",
+      "database": "719\t0\theaders-both@example.org\tsent\tsent",
+      "headers": [
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "headers-both@example.org"
+            }
+          ],
+          "Subject": "Bank transfer information for your donation"
+        },
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "qa-operator@example.org"
+            }
+          ],
+          "Subject": "Donation announcement – SPENDE-39D870B7193CF0CE0A784E95543383B3"
+        }
+      ]
+    }
+  },
+  {
+    "case": "donor-only",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 1,
+      "reference": "SPENDE-2B4FEA0E85634C64AA2CFF0F57A12AAA",
+      "database": "719\t0\tdonor-only@example.org\tdisabled\tsent",
+      "headers": [
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "donor-only@example.org"
+            }
+          ],
+          "Subject": "Bank transfer information for your donation"
+        }
+      ]
+    }
+  },
+  {
+    "case": "operator-only",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 1,
+      "reference": "SPENDE-0F42784913396A4918EA9FEDF7345318",
+      "database": "719\t0\toperator-only@example.org\tsent\tdisabled",
+      "headers": [
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "qa-operator@example.org"
+            }
+          ],
+          "Subject": "Donation announcement – SPENDE-0F42784913396A4918EA9FEDF7345318"
+        }
+      ]
+    }
+  },
+  {
+    "case": "mails-disabled",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 0,
+      "reference": "SPENDE-A0816AF1C048C4CF3F881B7BD24EA152",
+      "database": "719\t0\tmails-disabled@example.org\tdisabled\tdisabled",
+      "headers": []
+    }
+  },
+  {
+    "case": "no-email-optional",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 1,
+      "reference": "SPENDE-4F92F039DA01F51F9A1F9E16F279B13A",
+      "database": "719\t0\t\tsent\tdisabled",
+      "headers": [
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "qa-operator@example.org"
+            }
+          ],
+          "Subject": "Donation announcement – SPENDE-4F92F039DA01F51F9A1F9E16F279B13A"
+        }
+      ]
+    }
+  },
+  {
+    "case": "no-email-required",
+    "passed": true,
+    "details": {
+      "status": 400,
+      "error": "email_required",
+      "mail_count": 0,
+      "reference": null
+    }
+  },
+  {
+    "case": "receipt-disabled-manipulated",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-B79815146776E2868F971F7FAA0B8030",
+      "database": "719\t0\treceipt-disabled-manipulated@example.org\tsent\tsent",
+      "headers": [
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "receipt-disabled-manipulated@example.org"
+            }
+          ],
+          "Subject": "Bank transfer information for your donation"
+        },
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "qa-operator@example.org"
+            }
+          ],
+          "Subject": "Donation announcement – SPENDE-B79815146776E2868F971F7FAA0B8030"
+        }
+      ]
+    }
+  },
+  {
+    "case": "storage-disabled",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-B97BFEC02A6607182CB0052B1822DE73",
+      "database": "",
+      "headers": [
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "storage-disabled@example.org"
+            }
+          ],
+          "Subject": "Bank transfer information for your donation"
+        },
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "qa-operator@example.org"
+            }
+          ],
+          "Subject": "Donation announcement – SPENDE-B97BFEC02A6607182CB0052B1822DE73"
+        }
+      ]
+    }
+  },
+  {
+    "case": "storage-wrong-page",
+    "passed": true,
+    "details": {
+      "status": 500,
+      "error": "invalid_configuration",
+      "mail_count": 0,
+      "reference": null
+    }
+  },
+  {
+    "case": "storage-missing-page",
+    "passed": true,
+    "details": {
+      "status": 500,
+      "error": "invalid_configuration",
+      "mail_count": 0,
+      "reference": null
+    }
+  },
+  {
+    "case": "sender-fallback",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-E0183E2C8335B64C33CAF9742C2C556F",
+      "database": "719\t0\tsender-fallback@example.org\tsent\tsent"
+    }
+  },
+  {
+    "case": "sender-name-only",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-45DFB7D41710F0F83C9AF0310D478E2D",
+      "database": "719\t0\tsender-name-only@example.org\tsent\tsent"
+    }
+  },
+  {
+    "case": "sender-address-only",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-1D231FA8813BD4C9675FC15D45445EB8",
+      "database": "719\t0\tsender-address-only@example.org\tsent\tsent"
+    }
+  },
+  {
+    "case": "sender-invalid",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 0,
+      "reference": "SPENDE-B12C4B9CEA979625CBAB47AA89CDDB4D",
+      "database": "719\t0\tsender-invalid@example.org\tfailed\tfailed",
+      "headers": []
+    }
+  },
+  {
+    "case": "mode-invalid",
+    "passed": true,
+    "details": {
+      "page_status": 200
+    }
+  },
+  {
+    "case": "retention-negative",
+    "passed": true,
+    "details": {
+      "page_status": 200
+    }
+  },
+  {
+    "case": "storage-zero",
+    "passed": true,
+    "details": {
+      "page_status": 200
+    }
+  },
+  {
+    "case": "theme-off",
+    "passed": true,
+    "details": {
+      "page_status": 200,
+      "asset_present": false
+    }
+  },
+  {
+    "case": "theme-on",
+    "passed": true,
+    "details": {
+      "page_status": 200,
+      "asset_present": true
+    }
+  },
+  {
+    "case": "bic-empty",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-A381526B3F3B320E04D6E8F0F84E8E8F",
+      "database": "719\t0\tbic-empty@example.org\tsent\tsent",
+      "headers": [
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "bic-empty@example.org"
+            }
+          ],
+          "Subject": "Bank transfer information for your donation"
+        },
+        {
+          "From": {
+            "Name": "QA Settings Sender",
+            "Address": "qa-sender@example.org"
+          },
+          "ReplyTo": [
+            {
+              "Name": "",
+              "Address": "qa-reply@example.org"
+            }
+          ],
+          "To": [
+            {
+              "Name": "",
+              "Address": "qa-operator@example.org"
+            }
+          ],
+          "Subject": "Donation announcement – SPENDE-A381526B3F3B320E04D6E8F0F84E8E8F"
+        }
+      ]
+    }
+  },
+  {
+    "case": "iban-invalid",
+    "passed": false,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-B104F46C8012F59063B960A15B216598"
+    }
+  },
+  {
+    "case": "bic-invalid",
+    "passed": false,
+    "details": {
+      "status": 200,
+      "error": null,
+      "mail_count": 2,
+      "reference": "SPENDE-84C4B0919274F8F4DA29BBD35B368702"
+    }
+  },
+  {
+    "case": "privacy-anchor",
+    "passed": false,
+    "details": {
+      "page_status": 200,
+      "link_visible": false
+    }
+  }
+]
