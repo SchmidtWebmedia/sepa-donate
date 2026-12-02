@@ -5,7 +5,9 @@ on:
     branches:
       - master
     paths:
-      - '**.xlf'
+      - 'Resources/Private/Language/*.xlf'
+      - '.crowdin.yml'
+      - '.github/workflows/crowdin.yml'
 
 jobs:
   sync:
