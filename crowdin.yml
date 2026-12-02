@@ -1,0 +1,4 @@
+preserve_hierarchy: 1
+files:
+  - source: /Resources/Private/Language/
+    translation: /%original_path%/%two_letters_code%.%original_file_name%
