@@ -125,9 +125,19 @@ $mail = json_decode(file('var/mail.jsonl', FILE_IGNORE_NEW_LINES)[0], true, flag
 check($mail['subject'] === 'Überweisungsinformationen zu Ihrer Spende'
     && str_contains($mail['text'], 'Führen Sie die Überweisung bei Ihrer Bank aus.')
     && str_contains($mail['text'], $row['purpose']), 'German donor email failed.');
+$image = $mail['attachments'][0] ?? [];
+check(count($mail['attachments']) === 1 && $image['type'] === 'image/png'
+    && $image['disposition'] === 'inline' && $image['png'] && $image['dimensions'] === [400, 400]
+    && str_contains($mail['html'], 'cid:' . $image['cid'])
+    && str_contains($mail['html'], $row['purpose'])
+    && str_contains($mail['html'], 'Example &amp; &lt;Association&gt;')
+    && !str_contains($mail['html'], '<Association>')
+    && str_contains($mail['mime'], 'multipart/alternative')
+    && str_contains($mail['mime'], 'multipart/related'),
+    'Donor email does not contain matching HTML, plain text and inline PNG MIME parts.');
 
 touch('var/accept-operator');
-$mailFlow = new AnnouncementMail(new MailService($container->get(Mailer::class), $languages), $repository,
+$mailFlow = new AnnouncementMail(new MailService($container->get(Mailer::class), $languages, new \Schmidtwebmedia\SepaDonate\Service\QrCodeService()), $repository,
     $cache, $container->get(LockFactory::class), new NullLogger());
 check($mailFlow->retry('operator', $row, $configuration->forSite($site)), 'Operator retry failed.');
 check(!$mailFlow->retry('donor', $row, $configuration->forSite($site)), 'A sent donor message was retried.');
@@ -135,6 +145,7 @@ check(!$mailFlow->retry('operator', $row, $configuration->forSite($site)), 'Oper
 $sent = file('var/mail.jsonl', FILE_IGNORE_NEW_LINES);
 $mail = json_decode($sent[1], true, flags: JSON_THROW_ON_ERROR);
 check(count($sent) === 2 && str_contains($mail['subject'], 'Donation announcement'), 'English operator retry failed.');
+check($mail['html'] === null && $mail['attachments'] === [], 'Operator mail unexpectedly contains HTML or a QR image.');
 
 $commands = [];
 for ($i = 0; $i < 2; ++$i) {

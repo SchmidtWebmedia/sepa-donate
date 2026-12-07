@@ -67,7 +67,7 @@ languages:
 settings:
   sepaDonate:
     iban: DE89370400440532013000
-    recipient: Example Association
+    recipient: 'Example & <Association>'
     form:
       emailMode: optional
     storage:
@@ -90,6 +90,12 @@ languages:
     base: /
     locale: en_US.UTF-8
 YAML
+
+# Optionally use a downloaded TYPO3 language pack for localization assertions.
+if [ -n "${SEPA_TEST_LANGUAGE_PACK:-}" ]; then
+    mkdir -p var/labels/de
+    unzip -q "$SEPA_TEST_LANGUAGE_PACK" -d var/labels/de
+fi
 
 export TYPO3_CONTEXT=Development TYPO3_PATH_ROOT="$scratch/public" TYPO3_PATH_APP="$scratch"
 "$php_bin" vendor/bin/typo3 database:updateschema '*.add'

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<head>
+    <meta charset="utf-8" />
+    <title>{subject}</title>
+</head>
+<body style="margin:0; padding:24px; background-color:#ffffff; color:#172033; font-family:Arial,sans-serif; font-size:16px; line-height:1.5;">
+    <h1 style="font-size:22px;">{subject}</h1>
+    <p>{intro}</p>
+    <p>
+        <img src="{qrCodeCid}" alt="{qrCodeAlt}" width="200" height="200" style="display:block; width:200px; height:200px; border:0;" />
+    </p>
+    <p>{amountLine}<br />
+        {recipientLine}<br />
+        {ibanLine}<br />
+        {purposeLine}
+    </p>
+    <f:if condition="{address}">
+        <p>{receiptLine}</p>
+    </f:if>
+</body>
+</html>

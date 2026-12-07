@@ -317,3 +317,17 @@ bash Tests/Integration/refresh-local-schema.sh
 ```
 
 Install the updated Composer requirements before deploying this version. Bank account validation uses `symfony/validator`.
+
+### GiroCode in donor emails
+
+Donor emails include both HTML and plain text versions. The HTML version embeds the GiroCode as an inline PNG using a Content-ID, without loading the image from an external server. Transfer details and the instruction to complete the transfer through the bank remain available as text. Mail clients can still hide images.
+
+PNG generation requires the PHP GD extension (declared as a Composer requirement). The QR code is regenerated from the stored transfer details when retrying an email.
+
+Override both `Donor/TransferInformation.html` and `Donor/TransferInformation.txt` when customizing the donor email. The HTML template receives `qrCodeCid` for the image source and the translated `qrCodeAlt`. Keep normal Fluid escaping for HTML variables. Existing plain text overrides remain usable alongside the new default HTML template.
+
+For integration tests that assert German translations, supply a downloaded TYPO3 language pack after switching translation management to Crowdin:
+
+```bash
+SEPA_TEST_LANGUAGE_PACK=/absolute/path/sepa_donate-l10n-de.zip PHP_BIN=php8.4 bash Tests/Integration/run.sh /path/to/typo3-project
+```

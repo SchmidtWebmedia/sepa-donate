@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Schmidtwebmedia\SepaDonate\Service;
 
+use BaconQrCode\Renderer\GDLibRenderer;
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
 use BaconQrCode\Renderer\ImageRenderer;
 use BaconQrCode\Renderer\RendererStyle\RendererStyle;
@@ -35,6 +36,18 @@ class QrCodeService
         $writer = new Writer($renderer);
 
         return $writer->writeString($payload);
+    }
+
+    public function generatePng(
+        string $iban,
+        string $bic,
+        string $recipient,
+        string $amount,
+        string $purpose,
+        int $size = 400,
+    ): string {
+        $payload = $this->buildEpcPayload($iban, $bic, $recipient, $amount, $purpose);
+        return (new Writer(new GDLibRenderer($size)))->writeString($payload);
     }
 
     private function buildEpcPayload(

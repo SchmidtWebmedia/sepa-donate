@@ -27,6 +27,15 @@ final class RecordingTransport implements TransportInterface
             'to' => $to,
             'subject' => $message->getSubject(),
             'text' => $message->getTextBody(),
+            'html' => $message->getHtmlBody(),
+            'attachments' => array_map(static fn($part): array => [
+                'type' => $part->getMediaType() . '/' . $part->getMediaSubtype(),
+                'disposition' => $part->getDisposition(),
+                'cid' => $part->getContentId(),
+                'dimensions' => $part->getMediaType() === 'image' ? array_slice(getimagesizefromstring($part->getBody()), 0, 2) : null,
+                'png' => str_starts_with($part->getBody(), "\x89PNG\r\n\x1a\n"),
+            ], $message->getAttachments()),
+            'mime' => $message->toString(),
         ], JSON_THROW_ON_ERROR) . "\n", FILE_APPEND | LOCK_EX);
         return $sent;
     }
